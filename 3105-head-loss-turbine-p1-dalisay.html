@@ -130,7 +130,7 @@
 
     .layout-grid {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 1fr 1.2fr;
       gap: 1.5rem;
       align-items: start;
       margin-bottom: 1.75rem;
@@ -196,11 +196,11 @@
       border-radius: 10px;
       padding: 0.75rem;
       text-align: center;
+      overflow: hidden;
     }
     .svg-wrap svg {
       width: 100%;
       height: auto;
-      max-height: 315px;
       display: block;
       margin: 0 auto;
     }
@@ -360,11 +360,11 @@
           <div id="p1-error" class="error-box"></div>
         </div>
 
-        <!-- SVG Diagram Panel -->
+        <!-- SVG Diagram Panel (Fixed ViewBox & Padding) -->
         <div class="panel">
           <h3><span>Schematic Diagram (Penstock &amp; Turbine)</span><span class="unit-tag">g = 9.81 m/s&sup2;</span></h3>
           <div class="svg-wrap">
-            <svg id="p1-svg" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" aria-label="Hydroelectric turbine and penstock pipe diagram">
+            <svg id="p1-svg" viewBox="0 0 540 285" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Hydroelectric turbine and penstock pipe diagram">
               <defs>
                 <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#57534e" />
@@ -378,36 +378,38 @@
               <rect x="20" y="55" width="120" height="80" fill="#bae6fd" opacity="0.8" />
               <line x1="20" y1="55" x2="140" y2="55" stroke="#0284c7" stroke-width="2.5" />
               <polygon points="75,55 83,45 67,45" fill="#0284c7" />
-              <text x="80" y="38" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle">Upper Reservoir</text>
+              <text x="80" y="36" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle">Upper Reservoir</text>
 
               <!-- Reservoir Wall -->
               <polyline points="20,40 20,135 140,135 140,40" fill="none" stroke="#44403c" stroke-width="3" />
 
               <!-- Energy Grade Line (EGL) -->
               <line x1="140" y1="55" x2="355" y2="105" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4" />
-              <text x="255" y="70" font-size="11" font-weight="700" fill="#dc2626" id="p1-svg-hl">hL = 0 m</text>
+              <text x="255" y="70" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle" id="p1-svg-hl">hL = 5.30 m</text>
 
               <!-- Penstock Pipe -->
-              <line x1="140" y1="115" x2="345" y2="215" stroke="#57534e" stroke-width="14" stroke-linecap="round" />
-              <line x1="140" y1="115" x2="345" y2="215" stroke="#e0f2fe" stroke-width="8" stroke-linecap="round" />
+              <line x1="140" y1="115" x2="335" y2="215" stroke="#57534e" stroke-width="14" stroke-linecap="round" />
+              <line x1="140" y1="115" x2="335" y2="215" stroke="#e0f2fe" stroke-width="8" stroke-linecap="round" />
+
               <!-- Flow Arrow -->
-              <line x1="210" y1="149" x2="265" y2="176" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow-flow)" />
-              <text x="225" y="196" font-size="11" font-weight="800" fill="#1c1917" id="p1-svg-pipe">L = 300 m, D = 0.60 m</text>
+              <line x1="205" y1="148" x2="260" y2="176" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow-flow)" />
+              <text x="200" y="205" font-size="11" font-weight="800" fill="#1c1917" text-anchor="middle" id="p1-svg-pipe">L = 300 m, D = 0.6 m</text>
 
               <!-- Turbine Unit -->
-              <circle cx="360" cy="215" r="22" fill="#fde047" stroke="#ca8a04" stroke-width="3" />
-              <text x="360" y="220" font-size="15" font-weight="900" fill="#1c1917" text-anchor="middle">T</text>
-              <text x="360" y="252" font-size="11" font-weight="800" fill="#854d0e" text-anchor="middle" id="p1-svg-pout">P = 0 kW</text>
+              <circle cx="355" cy="215" r="22" fill="#fde047" stroke="#ca8a04" stroke-width="3" />
+              <text x="355" y="220" font-size="15" font-weight="900" fill="#1c1917" text-anchor="middle">T</text>
+              <text x="355" y="256" font-size="11" font-weight="800" fill="#854d0e" text-anchor="middle" id="p1-svg-pout">Pout = 529.5 kW</text>
 
               <!-- Tailrace / Outlet -->
-              <line x1="382" y1="215" x2="455" y2="215" stroke="#57534e" stroke-width="12" />
-              <line x1="382" y1="215" x2="455" y2="215" stroke="#bae6fd" stroke-width="7" />
-              <text x="422" y="202" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Tailrace</text>
+              <line x1="377" y1="215" x2="445" y2="215" stroke="#57534e" stroke-width="12" />
+              <line x1="377" y1="215" x2="445" y2="215" stroke="#bae6fd" stroke-width="7" />
+              <text x="415" y="200" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Tailrace</text>
 
-              <!-- Gross Head H Dimension -->
-              <line x1="140" y1="55" x2="455" y2="55" stroke="#a8a29e" stroke-width="1" stroke-dasharray="3,3" />
-              <line x1="435" y1="58" x2="435" y2="212" stroke="#57534e" stroke-width="1.5" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />
-              <text x="442" y="140" font-size="12" font-weight="800" fill="#1c1917" id="p1-svg-H">H = 80 m</text>
+              <!-- Gross Head H Dimension (with plenty of right margin) -->
+              <line x1="140" y1="55" x2="475" y2="55" stroke="#a8a29e" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="445" y1="215" x2="475" y2="215" stroke="#a8a29e" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="460" y1="58" x2="460" y2="212" stroke="#57534e" stroke-width="1.5" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />
+              <text x="468" y="140" font-size="12" font-weight="800" fill="#1c1917" id="p1-svg-H">H = 80 m</text>
             </svg>
           </div>
         </div>
@@ -519,14 +521,13 @@
         return;
       }
 
-      // Calculations (SI Units)
-      const A = (Math.PI * D * D) / 4;             // m^2
-      const V = Q / A;                              // m/s
-      const vHead = (V * V) / (2 * g);              // m
-      const hf = f * (L / D) * vHead;               // m (Darcy-Weisbach)
-      const hm = K * vHead;                         // m (Minor losses)
-      const hL = hf + hm;                           // m
-      const ht = H - hL;                            // m
+      const A = (Math.PI * D * D) / 4;
+      const V = Q / A;
+      const vHead = (V * V) / (2 * g);
+      const hf = f * (L / D) * vHead;
+      const hm = K * vHead;
+      const hL = hf + hm;
+      const ht = H - hL;
 
       if (ht <= 0) {
         errBox.style.display = 'block';
@@ -537,13 +538,12 @@
 
       errBox.style.display = 'none';
 
-      const gamma_kN = (rho * g) / 1000;            // kN/m^3
-      const Pin_kW = gamma_kN * Q * ht;             // kW
+      const gamma_kN = (rho * g) / 1000;
+      const Pin_kW = gamma_kN * Q * ht;
       const eta = etaPct / 100;
-      const Pout_kW = Pin_kW * eta;                 // kW
-      const Pout_MW = Pout_kW / 1000;               // MW
+      const Pout_kW = Pin_kW * eta;
+      const Pout_MW = Pout_kW / 1000;
 
-      // Update Final Outputs
       document.getElementById('p1-out-Pout').textContent = `${fmt(Pout_kW, 2)} kW`;
       document.getElementById('p1-out-Pout-MW').textContent = `${fmt(Pout_MW, 4)} MW (${fmt(Pout_kW * 1000, 0)} W)`;
       document.getElementById('p1-out-hL').textContent = `${fmt(hL, 3)} m`;
@@ -552,13 +552,11 @@
       document.getElementById('p1-out-V').textContent = `${fmt(V, 3)} m/s`;
       document.getElementById('p1-out-A').textContent = `Pipe Area A = ${fmt(A, 4)} m²`;
 
-      // Update SVG Labels
       document.getElementById('p1-svg-H').textContent = `H = ${H} m`;
       document.getElementById('p1-svg-hl').textContent = `hL = ${fmt(hL, 2)} m`;
       document.getElementById('p1-svg-pipe').textContent = `L = ${L} m, D = ${D} m`;
       document.getElementById('p1-svg-pout').textContent = `Pout = ${fmt(Pout_kW, 1)} kW`;
 
-      // Update Step-by-Step Explanations
       document.getElementById('p1-step-1').textContent =
         `A = (π/4)D² = (π/4)(${D})² = ${fmt(A, 4)} m²  |  V = Q / A = ${Q} / ${fmt(A, 4)} = ${fmt(V, 4)} m/s`;
 
