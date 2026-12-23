@@ -1,1 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problem P2: Submerged Depth of a Floating Cubic Ice Block</title>
+  <style>
+    :root {
+      --bg: #fefce8;
+      --surface: #ffffff;
+      --surface-alt: #fef9c3;
+      --border: #fde047;
+      --primary: #eab308;
+      --primary-dark: #ca8a04;
+      --accent-dark: #1c1917;
+      --text: #1c1917;
+      --muted: #57534e;
+      --badge-bg: #fef08a;
+      --badge-text: #854d0e;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #b91c1c;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(133, 77, 14, 0.08);
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--primary);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .brand-text h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; }
+    .brand-text p { font-size: 0.76rem; color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid var(--primary);
+      background: var(--surface);
+      color: var(--accent-dark);
+      transition: 0.2s ease;
+    }
+    .btn:hover { background: var(--badge-bg); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .solver-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--badge-text);
+      background: var(--badge-bg);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    h2 { font-size: 1.65rem; font-weight: 800; margin-bottom: 0.75rem; }
+    .problem-statement {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 1.75rem;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 1.75rem;
+    }
+
+    .panel {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .panel h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .input-group { margin-bottom: 0.95rem; }
+    .input-group:last-of-type { margin-bottom: 0; }
+    .input-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .unit-tag { color: var(--muted); font-weight: 600; }
+    .input-group input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .input-group input:focus { border-color: var(--primary-dark); }
+
+    .error-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .svg-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .result-box {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .result-box.primary-result {
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+    }
+    .result-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--badge-text);
+      margin-bottom: 0.25rem;
+    }
+    .result-value {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+    }
+    .result-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .steps-panel {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+    .steps-panel h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 1rem; }
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .step-item:last-child { margin-bottom: 0; }
+    .step-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--badge-text);
+      margin-bottom: 0.2rem;
+    }
+    .step-math {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    footer {
+      border-top: 2px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 820px) {
+      .layout-grid { grid-template-columns: 1fr; }
+      .solver-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="monogram">MD</div>
+        <div class="brand-text">
+          <h1>Civil Engineering Problem Solver Hub</h1>
+          <p>Mika Dalisay &bull; BSCE-3105 &bull; SR Code: 24-0400211</p>
+        </div>
+      </a>
+      <a href="index.html" class="btn">&larr; Back to Hub</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="solver-p2" class="solver-card">
+      <span class="eyebrow">Problem P2 &bull; Hydraulics (CE 410) &bull; Buoyancy</span>
+      <h2>Problem P2: Submerged Depth of a Floating Cubic Ice Block</h2>
+
+      <div class="problem-statement">
+        As shown in the figure, a large cubic ice block with a specific gravity of <strong>c</strong> floats in seawater with a specific gravity of <strong>d</strong>; if a portion of height <strong>a</strong> extends above the water surface, determine the submerged height <strong>b</strong> of the ice block below the surface.
+      </div>
+
+      <div class="layout-grid">
+        <!-- Inputs Panel -->
+        <div class="panel">
+          <h3>
+            <span>Given Parameters (SI Units)</span>
+            <button type="button" class="btn btn-primary" onclick="resetP2()" style="padding:0.35rem 0.7rem; font-size:0.78rem;">Reset</button>
+          </h3>
+
+          <div class="input-group">
+            <label for="p2-a">Exposed Height Above Surface (a) <span class="unit-tag">m</span></label>
+            <input type="number" id="p2-a" value="0.5" step="any" min="0.001" oninput="solveP2()" />
+          </div>
+
+          <div class="input-group">
+            <label for="p2-c">Specific Gravity of Ice (c = SG<sub>ice</sub>) <span class="unit-tag">—</span></label>
+            <input type="number" id="p2-c" value="0.92" step="any" min="0.01" oninput="solveP2()" />
+          </div>
+
+          <div class="input-group">
+            <label for="p2-d">Specific Gravity of Seawater (d = SG<sub>seawater</sub>) <span class="unit-tag">—</span></label>
+            <input type="number" id="p2-d" value="1.03" step="any" min="0.01" oninput="solveP2()" />
+          </div>
+
+          <div id="p2-error" class="error-box"></div>
+        </div>
+
+        <!-- SVG Diagram Panel -->
+        <div class="panel">
+          <h3><span>Schematic Diagram (Section View)</span><span class="unit-tag">&gamma;<sub>w</sub> = 9.81 kN/m&sup3;</span></h3>
+          <div class="svg-wrap">
+            <svg id="p2-svg" viewBox="0 0 540 310" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Floating cubic ice block in seawater diagram">
+              <defs>
+                <linearGradient id="p2-sea-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.88" />
+                  <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.92" />
+                </linearGradient>
+                <linearGradient id="p2-ice-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f0f9ff" />
+                  <stop offset="100%" stop-color="#e0f2fe" />
+                </linearGradient>
+                <marker id="p2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                </marker>
+              </defs>
+
+              <!-- Background air area -->
+              <rect x="15" y="15" width="510" height="275" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+
+              <!-- Cubic Ice Block (fixed front vertical bounds: y=68 to y=248, x=195 to x=345) -->
+              <polygon points="195,68 212,52 330,52 345,68" fill="#ffffff" stroke="#64748b" stroke-width="1.8" opacity="0.9" />
+              <rect x="195" y="68" width="150" height="180" rx="4" fill="url(#p2-ice-grad)" stroke="#475569" stroke-width="2" />
+              <!-- Subtle ice facet lines -->
+              <polyline points="205,74 235,120 218,165" fill="none" stroke="#94a3b8" stroke-width="1" opacity="0.6" />
+              <polyline points="335,76 305,130 326,205" fill="none" stroke="#94a3b8" stroke-width="1" opacity="0.6" />
+              <line x1="250" y1="246" x2="298" y2="210" stroke="#94a3b8" stroke-width="1" opacity="0.5" />
+
+              <!-- Seawater Body Overlay (dynamically updated height) -->
+              <rect id="p2-svg-water" x="15" y="108" width="510" height="182" fill="url(#p2-sea-grad)" opacity="0.68" />
+
+              <!-- Subtle submerged cube outline kept crisp above water tint -->
+              <rect x="195" y="68" width="150" height="180" rx="4" fill="none" stroke="#334155" stroke-width="2.2" />
+
+              <!-- Water Surface Line -->
+              <line id="p2-svg-surface" x1="15" y1="108" x2="525" y2="108" stroke="#0284c7" stroke-width="2.5" />
+
+              <!-- Water Surface Triangle Symbol & Label -->
+              <g id="p2-svg-ws-group">
+                <polygon id="p2-svg-tri" points="60,108 68,96 52,96" fill="none" stroke="#0369a1" stroke-width="1.8" />
+                <line id="p2-svg-rip1" x1="53" y1="112" x2="67" y2="112" stroke="#0369a1" stroke-width="1.5" />
+                <line id="p2-svg-rip2" x1="56" y1="116" x2="64" y2="116" stroke="#0369a1" stroke-width="1.2" />
+                <text id="p2-svg-ws-text" x="76" y="100" font-size="11.5" font-weight="700" fill="#0c4a6e">Water Surface</text>
+              </g>
+
+              <!-- Seawater Text Labels (Left Side) -->
+              <text id="p2-svg-sw-title" x="105" y="182" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">SEAWATER</text>
+              <text id="p2-svg-d" x="105" y="200" font-size="11.5" font-weight="700" fill="#1e293b" text-anchor="middle">SG = 1.03</text>
+
+              <!-- Ice Block Labels (Centered in Submerged Section so waterline never cuts text) -->
+              <text id="p2-svg-ice-title" x="270" y="172" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">CUBIC ICE BLOCK</text>
+              <text id="p2-svg-c" x="270" y="190" font-size="11.5" font-weight="700" fill="#1e293b" text-anchor="middle">SG_ice = 0.92</text>
+
+              <!-- Dimension Extension Lines (Right Side) -->
+              <line x1="350" y1="68" x2="398" y2="68" stroke="#475569" stroke-width="1.2" />
+              <line id="p2-svg-ext-w" x1="350" y1="108" x2="398" y2="108" stroke="#475569" stroke-width="1.2" />
+              <line x1="350" y1="248" x2="398" y2="248" stroke="#475569" stroke-width="1.2" />
+
+              <!-- Dimension Arrow for a (Exposed Height) -->
+              <line id="p2-svg-dim-a" x1="386" y1="72" x2="386" y2="104" stroke="#334155" stroke-width="1.6" marker-start="url(#p2-arrow)" marker-end="url(#p2-arrow)" />
+              <text id="p2-svg-a" x="404" y="92" font-size="12" font-weight="800" fill="#0f172a" text-anchor="start">a = 0.5 m</text>
+
+              <!-- Dimension Arrow for b (Submerged Height) -->
+              <line id="p2-svg-dim-b" x1="386" y1="112" x2="386" y2="244" stroke="#334155" stroke-width="1.6" marker-start="url(#p2-arrow)" marker-end="url(#p2-arrow)" />
+              <text id="p2-svg-b" x="404" y="182" font-size="12" font-weight="800" fill="#854d0e" text-anchor="start">b = 4.182 m</text>
+
+              <!-- Total Side Height Caption -->
+              <text id="p2-svg-H" x="270" y="276" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">Total Side Height H = a + b = 4.682 m</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Outputs -->
+      <div class="results-grid">
+        <div class="result-box primary-result">
+          <div class="result-label">Submerged Height (b)</div>
+          <div class="result-value" id="p2-out-b">—</div>
+          <div class="result-sub" id="p2-out-b-mm">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Total Side Length (H = a + b)</div>
+          <div class="result-value" id="p2-out-H">—</div>
+          <div class="result-sub" id="p2-out-H-mm">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Submerged Fraction (b / H)</div>
+          <div class="result-value" id="p2-out-pct">—</div>
+          <div class="result-sub" id="p2-out-pct-above">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Weight = Buoyant Force (W = F<sub>B</sub>)</div>
+          <div class="result-value" id="p2-out-W">—</div>
+          <div class="result-sub" id="p2-out-V">Cubic volume V = H&sup3;</div>
+        </div>
+      </div>
+
+      <!-- Live Intermediate Steps -->
+      <div class="steps-panel">
+        <h3>Step-by-Step Solution</h3>
+        <div class="step-item">
+          <div class="step-title">Step 1: Specific Weights of Ice (&gamma;<sub>ice</sub>) &amp; Seawater (&gamma;<sub>sw</sub>)</div>
+          <div class="step-math" id="p2-step-1">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 2: Apply Archimedes' Principle (Vertical Equilibrium: W = F<sub>B</sub>)</div>
+          <div class="step-math" id="p2-step-2">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 3: Solve Algebraically for Submerged Height (b)</div>
+          <div class="step-math" id="p2-step-3">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 4: Total Cube Height (H = a + b) &amp; Submerged Ratio</div>
+          <div class="step-math" id="p2-step-4">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 5: Equilibrium Verification (Cubic Volume V = H&sup3;, V<sub>sub</sub> = H&sup2;b)</div>
+          <div class="step-math" id="p2-step-5">—</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Mika Dalisay (BSCE-3105 &bull; SR Code: 24-0400211) &bull; Problem P2 Standalone Interactive Solver
+  </footer>
+
+  <script>
+    function fmt(val, dec = 3) {
+      return Number(val).toLocaleString('en-US', {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function resetP2() {
+      document.getElementById('p2-a').value = 0.5;
+      document.getElementById('p2-c').value = 0.92;
+      document.getElementById('p2-d').value = 1.03;
+      solveP2();
+    }
+
+    function updateSvgP2(a, b, c, d, H) {
+      const yTop = 68;
+      const yBot = 248;
+      const cubePx = yBot - yTop; // 180 px
+
+      // Clamp visual exposed ratio so labels remain legible at extreme SG ratios
+      const rawFracA = a / H;
+      const clampedFracA = Math.min(0.62, Math.max(0.22, rawFracA));
+      const yWater = yTop + clampedFracA * cubePx;
+
+      // Update water body & surface line
+      document.getElementById('p2-svg-water').setAttribute('y', yWater.toFixed(1));
+      document.getElementById('p2-svg-water').setAttribute('height', (290 - yWater).toFixed(1));
+      document.getElementById('p2-svg-surface').setAttribute('y1', yWater.toFixed(1));
+      document.getElementById('p2-svg-surface').setAttribute('y2', yWater.toFixed(1));
+
+      // Update water surface triangle & ripples
+      document.getElementById('p2-svg-tri').setAttribute(
+        'points',
+        `60,${yWater.toFixed(1)} 68,${(yWater - 12).toFixed(1)} 52,${(yWater - 12).toFixed(1)}`
+      );
+      document.getElementById('p2-svg-rip1').setAttribute('y1', (yWater + 4).toFixed(1));
+      document.getElementById('p2-svg-rip1').setAttribute('y2', (yWater + 4).toFixed(1));
+      document.getElementById('p2-svg-rip2').setAttribute('y1', (yWater + 8).toFixed(1));
+      document.getElementById('p2-svg-rip2').setAttribute('y2', (yWater + 8).toFixed(1));
+      document.getElementById('p2-svg-ws-text').setAttribute('y', (yWater - 8).toFixed(1));
+
+      // Update seawater text inside water safely
+      const swY = Math.min(238, Math.max(yWater + 48, (yWater + yBot) / 2 - 4));
+      document.getElementById('p2-svg-sw-title').setAttribute('y', swY.toFixed(1));
+      document.getElementById('p2-svg-d').setAttribute('y', (swY + 18).toFixed(1));
+
+      // Update ice block text centered in submerged portion
+      const iceY = (yWater + yBot) / 2 - 4;
+      document.getElementById('p2-svg-ice-title').setAttribute('y', iceY.toFixed(1));
+      document.getElementById('p2-svg-c').setAttribute('y', (iceY + 18).toFixed(1));
+
+      // Update extension line and dimension arrows on right
+      document.getElementById('p2-svg-ext-w').setAttribute('y1', yWater.toFixed(1));
+      document.getElementById('p2-svg-ext-w').setAttribute('y2', yWater.toFixed(1));
+
+      document.getElementById('p2-svg-dim-a').setAttribute('y1', (yTop + 4).toFixed(1));
+      document.getElementById('p2-svg-dim-a').setAttribute('y2', (yWater - 4).toFixed(1));
+      document.getElementById('p2-svg-a').setAttribute('y', ((yTop + yWater) / 2 + 4).toFixed(1));
+
+      document.getElementById('p2-svg-dim-b').setAttribute('y1', (yWater + 4).toFixed(1));
+      document.getElementById('p2-svg-dim-b').setAttribute('y2', (yBot - 4).toFixed(1));
+      document.getElementById('p2-svg-b').setAttribute('y', ((yWater + yBot) / 2 + 4).toFixed(1));
+
+      // Update label texts
+      document.getElementById('p2-svg-a').textContent = `a = ${a} m`;
+      document.getElementById('p2-svg-b').textContent = `b = ${fmt(b, 3)} m`;
+      document.getElementById('p2-svg-c').textContent = `SG_ice = ${c}`;
+      document.getElementById('p2-svg-d').textContent = `SG = ${d}`;
+      document.getElementById('p2-svg-H').textContent = `Total Side Height H = a + b = ${fmt(H, 3)} m`;
+    }
+
+    function solveP2() {
+      const a = parseFloat(document.getElementById('p2-a').value);
+      const c = parseFloat(document.getElementById('p2-c').value);
+      const d = parseFloat(document.getElementById('p2-d').value);
+      const rhoW = 1000; // kg/m^3 (freshwater reference)
+      const g = 9.81;    // m/s^2
+      const gammaW = (rhoW * g) / 1000; // 9.81 kN/m^3
+
+      const errBox = document.getElementById('p2-error');
+      const outIds = [
+        'p2-out-b', 'p2-out-b-mm', 'p2-out-H', 'p2-out-H-mm',
+        'p2-out-pct', 'p2-out-pct-above', 'p2-out-W', 'p2-out-V',
+        'p2-step-1', 'p2-step-2', 'p2-step-3', 'p2-step-4', 'p2-step-5'
+      ];
+
+      if (isNaN(a) || isNaN(c) || isNaN(d)) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Invalid input: Please enter valid numerical values for all fields.';
+        outIds.forEach(id => document.getElementById(id).textContent = '—');
+        return;
+      }
+
+      if (a <= 0 || c <= 0 || d <= 0) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Invalid values: Exposed height (a), SG of ice (c), and SG of seawater (d) must all be greater than 0.';
+        outIds.forEach(id => document.getElementById(id).textContent = '—');
+        return;
+      }
+
+      if (c >= d) {
+        errBox.style.display = 'block';
+        errBox.textContent =
+          c === d
+            ? 'Invalid equilibrium (division by zero): When SG_ice = SG_seawater (c = d), the block is neutrally buoyant and cannot float with an exposed height a > 0.'
+            : 'Invalid floating condition: SG_ice (c) must be strictly less than SG_seawater (d); otherwise the block sinks completely.';
+        outIds.forEach(id => document.getElementById(id).textContent = '—');
+        return;
+      }
+
+      errBox.style.display = 'none';
+
+      // Core calculations (SI Units)
+      const gammaIce = c * gammaW;          // kN/m^3
+      const gammaSw = d * gammaW;           // kN/m^3
+      const diffSG = d - c;                 // dimensionless (> 0)
+      const b = (c * a) / diffSG;           // m
+      const H = a + b;                      // m (total side length of cube)
+      const fracSub = b / H;                // equals c / d
+      const pctSub = fracSub * 100;         // %
+      const pctAbove = 100 - pctSub;        // %
+
+      // Cubic geometry verification
+      const A = H * H;                      // m^2 (plan area of cube)
+      const Vtotal = A * H;                 // m^3
+      const Vsub = A * b;                   // m^3
+      const W = gammaIce * Vtotal;          // kN
+      const FB = gammaSw * Vsub;            // kN
+
+      // Update outputs
+      document.getElementById('p2-out-b').textContent = `${fmt(b, 3)} m`;
+      document.getElementById('p2-out-b-mm').textContent = `${fmt(b * 1000, 1)} mm`;
+      document.getElementById('p2-out-H').textContent = `${fmt(H, 3)} m`;
+      document.getElementById('p2-out-H-mm').textContent = `${fmt(H * 1000, 1)} mm`;
+      document.getElementById('p2-out-pct').textContent = `${fmt(pctSub, 2)}%`;
+      document.getElementById('p2-out-pct-above').textContent = `${fmt(pctAbove, 2)}% exposed above surface`;
+      document.getElementById('p2-out-W').textContent = `${fmt(W, 2)} kN`;
+      document.getElementById('p2-out-V').textContent = `V = ${fmt(Vtotal, 2)} m³, V_sub = ${fmt(Vsub, 2)} m³`;
+
+      // Update dynamic SVG diagram
+      updateSvgP2(a, b, c, d, H);
+
+      // Update step-by-step calculations
+      document.getElementById('p2-step-1').textContent =
+        `γ_ice = c × γ_w = ${c} × 9.81 = ${fmt(gammaIce, 4)} kN/m³  |  γ_sw = d × γ_w = ${d} × 9.81 = ${fmt(gammaSw, 4)} kN/m³`;
+
+      document.getElementById('p2-step-2').textContent =
+        `W = F_B  ⇒  γ_ice · A(a + b) = γ_sw · A · b  ⇒  Cancel γ_w and plan area A:  c(a + b) = d · b`;
+
+      document.getElementById('p2-step-3').textContent =
+        `c·a + c·b = d·b  ⇒  b = (c · a) / (d − c) = (${c} × ${a}) / (${d} − ${c}) = ${fmt(c * a, 4)} / ${fmt(diffSG, 4)} = ${fmt(b, 4)} m`;
+
+      document.getElementById('p2-step-4').textContent =
+        `H = a + b = ${a} + ${fmt(b, 4)} = ${fmt(H, 4)} m  |  Submerged fraction = b / H = c / d = ${c} / ${d} = ${fmt(fracSub, 4)} (${fmt(pctSub, 2)}%)`;
+
+      document.getElementById('p2-step-5').textContent =
+        `V = H³ = ${fmt(Vtotal, 3)} m³, V_sub = H²b = ${fmt(Vsub, 3)} m³  |  W = ${fmt(gammaIce, 4)} × ${fmt(Vtotal, 3)} = ${fmt(W, 2)} kN  =  F_B = ${fmt(gammaSw, 4)} × ${fmt(Vsub, 3)} = ${fmt(FB, 2)} kN`;
+    }
+
+    solveP2();
+  </script>
+</body>
+</html>
