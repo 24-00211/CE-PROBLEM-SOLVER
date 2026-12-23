@@ -1,1 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problem P1: Head Loss in Pipes — Hydroelectric Turbine Power Output</title>
+  <style>
+    :root {
+      --bg: #fefce8;
+      --surface: #ffffff;
+      --surface-alt: #fef9c3;
+      --border: #fde047;
+      --primary: #eab308;
+      --primary-dark: #ca8a04;
+      --accent-dark: #1c1917;
+      --text: #1c1917;
+      --muted: #57534e;
+      --badge-bg: #fef08a;
+      --badge-text: #854d0e;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #b91c1c;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(133, 77, 14, 0.08);
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--primary);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .brand-text h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; }
+    .brand-text p { font-size: 0.76rem; color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid var(--primary);
+      background: var(--surface);
+      color: var(--accent-dark);
+      transition: 0.2s ease;
+    }
+    .btn:hover { background: var(--badge-bg); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .solver-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--badge-text);
+      background: var(--badge-bg);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    h2 { font-size: 1.65rem; font-weight: 800; margin-bottom: 0.75rem; }
+    .problem-statement {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 1.75rem;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 1.75rem;
+    }
+
+    .panel {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .panel h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    .input-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.28rem;
+    }
+    .unit-tag { color: var(--muted); font-weight: 600; }
+    .input-group input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .input-group input:focus { border-color: var(--primary-dark); }
+
+    .error-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .svg-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      max-height: 315px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .result-box {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .result-box.primary-result {
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+    }
+    .result-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--badge-text);
+      margin-bottom: 0.25rem;
+    }
+    .result-value {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+    }
+    .result-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .steps-panel {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+    .steps-panel h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 1rem; }
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .step-item:last-child { margin-bottom: 0; }
+    .step-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--badge-text);
+      margin-bottom: 0.2rem;
+    }
+    .step-math {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    footer {
+      border-top: 2px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 820px) {
+      .layout-grid { grid-template-columns: 1fr; }
+      .input-grid { grid-template-columns: 1fr; }
+      .solver-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="monogram">MD</div>
+        <div class="brand-text">
+          <h1>Civil Engineering Problem Solver Hub</h1>
+          <p>Mika Dalisay &bull; BSCE-3105 &bull; SR Code: 24-0400211</p>
+        </div>
+      </a>
+      <a href="index.html" class="btn">&larr; Back to Hub</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="solver-p1" class="solver-card">
+      <span class="eyebrow">Problem P1 &bull; Hydraulics (CE 410)</span>
+      <h2>Problem P1: Head Loss in Pipes: Hydroelectric Turbine Power Output</h2>
+
+      <div class="problem-statement">
+        Water flows from an upper reservoir through a penstock pipe of length <strong>L</strong>, diameter <strong>D</strong>, and Darcy friction factor <strong>f</strong> to drive a hydroelectric turbine located at a gross elevation drop <strong>H</strong> below the reservoir surface. For a given discharge <strong>Q</strong>, minor loss coefficient sum <strong>&Sigma;K</strong>, and turbine efficiency <strong>&eta;</strong>, determine the pipe velocity, total head loss (<strong>h<sub>L</sub></strong>), net head extracted by the turbine (<strong>h<sub>t</sub></strong>), and actual turbine power output (<strong>P<sub>out</sub></strong>).
+      </div>
+
+      <div class="layout-grid">
+        <!-- Inputs Panel -->
+        <div class="panel">
+          <h3>
+            <span>Given Parameters (SI Units)</span>
+            <button type="button" class="btn btn-primary" onclick="resetP1()" style="padding:0.35rem 0.7rem; font-size:0.78rem;">Reset</button>
+          </h3>
+
+          <div class="input-grid">
+            <div class="input-group">
+              <label for="p1-H">Gross Head (H) <span class="unit-tag">m</span></label>
+              <input type="number" id="p1-H" value="80" step="any" min="0.01" oninput="solveP1()" />
+            </div>
+
+            <div class="input-group">
+              <label for="p1-Q">Discharge (Q) <span class="unit-tag">m&sup3;/s</span></label>
+              <input type="number" id="p1-Q" value="0.85" step="any" min="0.001" oninput="solveP1()" />
+            </div>
+
+            <div class="input-group">
+              <label for="p1-L">Pipe Length (L) <span class="unit-tag">m</span></label>
+              <input type="number" id="p1-L" value="300" step="any" min="0.01" oninput="solveP1()" />
+            </div>
+
+            <div class="input-group">
+              <label for="p1-D">Pipe Diameter (D) <span class="unit-tag">m</span></label>
+              <input type="number" id="p1-D" value="0.60" step="any" min="0.01" oninput="solveP1()" />
+            </div>
+
+            <div class="input-group">
+              <label for="p1-f">Friction Factor (f) <span class="unit-tag">—</span></label>
+              <input type="number" id="p1-f" value="0.020" step="any" min="0" oninput="solveP1()" />
+            </div>
+
+            <div class="input-group">
+              <label for="p1-K">Minor Loss (&Sigma;K) <span class="unit-tag">—</span></label>
+              <input type="number" id="p1-K" value="1.5" step="any" min="0" oninput="solveP1()" />
+            </div>
+
+            <div class="input-group">
+              <label for="p1-eta">Turbine Eff. (&eta;) <span class="unit-tag">%</span></label>
+              <input type="number" id="p1-eta" value="85" step="any" min="1" max="100" oninput="solveP1()" />
+            </div>
+
+            <div class="input-group">
+              <label for="p1-rho">Water Density (&rho;) <span class="unit-tag">kg/m&sup3;</span></label>
+              <input type="number" id="p1-rho" value="1000" step="any" min="1" oninput="solveP1()" />
+            </div>
+          </div>
+
+          <div id="p1-error" class="error-box"></div>
+        </div>
+
+        <!-- SVG Diagram Panel -->
+        <div class="panel">
+          <h3><span>Schematic Diagram (Penstock &amp; Turbine)</span><span class="unit-tag">g = 9.81 m/s&sup2;</span></h3>
+          <div class="svg-wrap">
+            <svg id="p1-svg" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" aria-label="Hydroelectric turbine and penstock pipe diagram">
+              <defs>
+                <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#57534e" />
+                </marker>
+                <marker id="arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+                </marker>
+              </defs>
+
+              <!-- Upper Reservoir Water -->
+              <rect x="20" y="55" width="120" height="80" fill="#bae6fd" opacity="0.8" />
+              <line x1="20" y1="55" x2="140" y2="55" stroke="#0284c7" stroke-width="2.5" />
+              <polygon points="75,55 83,45 67,45" fill="#0284c7" />
+              <text x="80" y="38" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle">Upper Reservoir</text>
+
+              <!-- Reservoir Wall -->
+              <polyline points="20,40 20,135 140,135 140,40" fill="none" stroke="#44403c" stroke-width="3" />
+
+              <!-- Energy Grade Line (EGL) -->
+              <line x1="140" y1="55" x2="355" y2="105" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4" />
+              <text x="255" y="70" font-size="11" font-weight="700" fill="#dc2626" id="p1-svg-hl">hL = 0 m</text>
+
+              <!-- Penstock Pipe -->
+              <line x1="140" y1="115" x2="345" y2="215" stroke="#57534e" stroke-width="14" stroke-linecap="round" />
+              <line x1="140" y1="115" x2="345" y2="215" stroke="#e0f2fe" stroke-width="8" stroke-linecap="round" />
+              <!-- Flow Arrow -->
+              <line x1="210" y1="149" x2="265" y2="176" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow-flow)" />
+              <text x="225" y="196" font-size="11" font-weight="800" fill="#1c1917" id="p1-svg-pipe">L = 300 m, D = 0.60 m</text>
+
+              <!-- Turbine Unit -->
+              <circle cx="360" cy="215" r="22" fill="#fde047" stroke="#ca8a04" stroke-width="3" />
+              <text x="360" y="220" font-size="15" font-weight="900" fill="#1c1917" text-anchor="middle">T</text>
+              <text x="360" y="252" font-size="11" font-weight="800" fill="#854d0e" text-anchor="middle" id="p1-svg-pout">P = 0 kW</text>
+
+              <!-- Tailrace / Outlet -->
+              <line x1="382" y1="215" x2="455" y2="215" stroke="#57534e" stroke-width="12" />
+              <line x1="382" y1="215" x2="455" y2="215" stroke="#bae6fd" stroke-width="7" />
+              <text x="422" y="202" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Tailrace</text>
+
+              <!-- Gross Head H Dimension -->
+              <line x1="140" y1="55" x2="455" y2="55" stroke="#a8a29e" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="435" y1="58" x2="435" y2="212" stroke="#57534e" stroke-width="1.5" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />
+              <text x="442" y="140" font-size="12" font-weight="800" fill="#1c1917" id="p1-svg-H">H = 80 m</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Outputs -->
+      <div class="results-grid">
+        <div class="result-box primary-result">
+          <div class="result-label">Turbine Power Output (P<sub>out</sub>)</div>
+          <div class="result-value" id="p1-out-Pout">—</div>
+          <div class="result-sub" id="p1-out-Pout-MW">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Total Head Loss (h<sub>L</sub>)</div>
+          <div class="result-value" id="p1-out-hL">—</div>
+          <div class="result-sub" id="p1-out-hL-split">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Net Turbine Head (h<sub>t</sub>)</div>
+          <div class="result-value" id="p1-out-ht">—</div>
+          <div class="result-sub">Available head at turbine</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Pipe Flow Velocity (V)</div>
+          <div class="result-value" id="p1-out-V">—</div>
+          <div class="result-sub" id="p1-out-A">—</div>
+        </div>
+      </div>
+
+      <!-- Live Intermediate Steps -->
+      <div class="steps-panel">
+        <h3>Step-by-Step Solution</h3>
+        <div class="step-item">
+          <div class="step-title">Step 1: Pipe Cross-Sectional Area (A) &amp; Flow Velocity (V)</div>
+          <div class="step-math" id="p1-step-1">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 2: Friction Head Loss (h<sub>f</sub>) &amp; Minor Head Loss (h<sub>m</sub>)</div>
+          <div class="step-math" id="p1-step-2">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 3: Total Head Loss (h<sub>L</sub>) &amp; Net Turbine Head (h<sub>t</sub>)</div>
+          <div class="step-math" id="p1-step-3">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 4: Hydraulic Power Input (P<sub>in</sub>)</div>
+          <div class="step-math" id="p1-step-4">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 5: Actual Turbine Power Output (P<sub>out</sub>)</div>
+          <div class="step-math" id="p1-step-5">—</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Mika Dalisay (BSCE-3105 &bull; SR Code: 24-0400211) &bull; Problem P1 Standalone Interactive Solver
+  </footer>
+
+  <script>
+    function fmt(val, dec = 2) {
+      return Number(val).toLocaleString('en-US', {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function resetP1() {
+      document.getElementById('p1-H').value = 80;
+      document.getElementById('p1-Q').value = 0.85;
+      document.getElementById('p1-L').value = 300;
+      document.getElementById('p1-D').value = 0.60;
+      document.getElementById('p1-f').value = 0.020;
+      document.getElementById('p1-K').value = 1.5;
+      document.getElementById('p1-eta').value = 85;
+      document.getElementById('p1-rho').value = 1000;
+      solveP1();
+    }
+
+    function solveP1() {
+      const H = parseFloat(document.getElementById('p1-H').value);
+      const Q = parseFloat(document.getElementById('p1-Q').value);
+      const L = parseFloat(document.getElementById('p1-L').value);
+      const D = parseFloat(document.getElementById('p1-D').value);
+      const f = parseFloat(document.getElementById('p1-f').value);
+      const K = parseFloat(document.getElementById('p1-K').value);
+      const etaPct = parseFloat(document.getElementById('p1-eta').value);
+      const rho = parseFloat(document.getElementById('p1-rho').value);
+      const g = 9.81;
+
+      const errBox = document.getElementById('p1-error');
+      const outIds = [
+        'p1-out-Pout', 'p1-out-Pout-MW', 'p1-out-hL', 'p1-out-hL-split',
+        'p1-out-ht', 'p1-out-V', 'p1-out-A',
+        'p1-step-1', 'p1-step-2', 'p1-step-3', 'p1-step-4', 'p1-step-5'
+      ];
+
+      if ([H, Q, L, D, f, K, etaPct, rho].some(v => isNaN(v))) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Invalid input: Please enter valid numbers for all fields.';
+        outIds.forEach(id => document.getElementById(id).textContent = '—');
+        return;
+      }
+      if (H <= 0 || Q <= 0 || L <= 0 || D <= 0 || f < 0 || K < 0 || etaPct <= 0 || etaPct > 100 || rho <= 0) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Invalid values: H, Q, L, D, and ρ must be > 0; f and ΣK must be ≥ 0; efficiency η must be between 0% and 100%.';
+        outIds.forEach(id => document.getElementById(id).textContent = '—');
+        return;
+      }
+
+      // Calculations (SI Units)
+      const A = (Math.PI * D * D) / 4;             // m^2
+      const V = Q / A;                              // m/s
+      const vHead = (V * V) / (2 * g);              // m
+      const hf = f * (L / D) * vHead;               // m (Darcy-Weisbach)
+      const hm = K * vHead;                         // m (Minor losses)
+      const hL = hf + hm;                           // m
+      const ht = H - hL;                            // m
+
+      if (ht <= 0) {
+        errBox.style.display = 'block';
+        errBox.textContent = `Head loss (${fmt(hL, 2)} m) exceeds or equals gross head (${fmt(H, 2)} m). No net head is available to drive the turbine.`;
+        outIds.forEach(id => document.getElementById(id).textContent = '—');
+        return;
+      }
+
+      errBox.style.display = 'none';
+
+      const gamma_kN = (rho * g) / 1000;            // kN/m^3
+      const Pin_kW = gamma_kN * Q * ht;             // kW
+      const eta = etaPct / 100;
+      const Pout_kW = Pin_kW * eta;                 // kW
+      const Pout_MW = Pout_kW / 1000;               // MW
+
+      // Update Final Outputs
+      document.getElementById('p1-out-Pout').textContent = `${fmt(Pout_kW, 2)} kW`;
+      document.getElementById('p1-out-Pout-MW').textContent = `${fmt(Pout_MW, 4)} MW (${fmt(Pout_kW * 1000, 0)} W)`;
+      document.getElementById('p1-out-hL').textContent = `${fmt(hL, 3)} m`;
+      document.getElementById('p1-out-hL-split').textContent = `hf = ${fmt(hf, 3)} m, hm = ${fmt(hm, 3)} m`;
+      document.getElementById('p1-out-ht').textContent = `${fmt(ht, 3)} m`;
+      document.getElementById('p1-out-V').textContent = `${fmt(V, 3)} m/s`;
+      document.getElementById('p1-out-A').textContent = `Pipe Area A = ${fmt(A, 4)} m²`;
+
+      // Update SVG Labels
+      document.getElementById('p1-svg-H').textContent = `H = ${H} m`;
+      document.getElementById('p1-svg-hl').textContent = `hL = ${fmt(hL, 2)} m`;
+      document.getElementById('p1-svg-pipe').textContent = `L = ${L} m, D = ${D} m`;
+      document.getElementById('p1-svg-pout').textContent = `Pout = ${fmt(Pout_kW, 1)} kW`;
+
+      // Update Step-by-Step Explanations
+      document.getElementById('p1-step-1').textContent =
+        `A = (π/4)D² = (π/4)(${D})² = ${fmt(A, 4)} m²  |  V = Q / A = ${Q} / ${fmt(A, 4)} = ${fmt(V, 4)} m/s`;
+
+      document.getElementById('p1-step-2').textContent =
+        `h_f = f(L/D)(V²/2g) = ${f}(${L}/${D})(${fmt(V, 4)}² / 19.62) = ${fmt(hf, 4)} m  |  h_m = ΣK(V²/2g) = ${K}(${fmt(vHead, 4)}) = ${fmt(hm, 4)} m`;
+
+      document.getElementById('p1-step-3').textContent =
+        `h_L = h_f + h_m = ${fmt(hf, 4)} + ${fmt(hm, 4)} = ${fmt(hL, 4)} m  |  h_t = H - h_L = ${H} - ${fmt(hL, 4)} = ${fmt(ht, 4)} m`;
+
+      document.getElementById('p1-step-4').textContent =
+        `γ = ρg = (${rho} × 9.81)/1000 = ${fmt(gamma_kN, 4)} kN/m³  |  P_in = γ Q h_t = ${fmt(gamma_kN, 4)} × ${Q} × ${fmt(ht, 4)} = ${fmt(Pin_kW, 2)} kW`;
+
+      document.getElementById('p1-step-5').textContent =
+        `P_out = η × P_in = ${fmt(eta, 4)} × ${fmt(Pin_kW, 2)} kW = ${fmt(Pout_kW, 2)} kW (${fmt(Pout_MW, 4)} MW)`;
+    }
+
+    solveP1();
+  </script>
+</body>
+</html>
