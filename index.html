@@ -1,1 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mika Dalisay — CE Interactive Solver Portal</title>
+  <style>
+    /* =========================================================
+       COLOR SCHEME — Edit these variables to match your
+       instructor's required palette
+    ========================================================= */
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #263449;
+      --border: #334155;
+      --primary: #e11d48;       /* Accent / BatStateU Crimson */
+      --primary-hover: #be123c;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --badge-bg: rgba(225, 29, 72, 0.15);
+      --badge-text: #fda4af;
+      --radius: 12px;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      font-size: 0.95rem;
+    }
+    .brand-text h1 { font-size: 1.05rem; line-height: 1.2; }
+    .brand-text p { font-size: 0.78rem; color: var(--muted); }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      transition: 0.2s ease;
+    }
+    nav a:hover, nav a.active {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    section { margin-bottom: 3.5rem; scroll-margin-top: 90px; }
+
+    /* Hero / Home Card */
+    .hero {
+      background: linear-gradient(135deg, var(--surface) 0%, #162033 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--badge-text);
+      background: var(--badge-bg);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    .hero h2 { font-size: 1.9rem; line-height: 1.25; margin-bottom: 0.6rem; }
+    .hero p { color: var(--muted); max-width: 600px; margin-bottom: 1.25rem; }
+
+    .hero-photo {
+      width: 230px;
+      height: 290px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 2px solid var(--primary);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      display: block;
+    }
+
+    .student-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+    .meta-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+    .meta-pill span { color: var(--muted); }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--surface-hover); }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .section-head h3 { font-size: 1.4rem; }
+    .section-head p { color: var(--muted); font-size: 0.92rem; }
+    .status-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--badge-text);
+      background: var(--badge-bg);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+    .card-tags {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    .tag-id { color: var(--badge-text); }
+    .tag-subject { color: var(--muted); }
+    .card h4 { font-size: 1.12rem; margin-bottom: 0.45rem; }
+    .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem; }
+
+    .tech-list {
+      list-style: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin-bottom: 1.15rem;
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .tech-list li { margin-bottom: 0.25rem; word-break: break-all; }
+    .tech-list li:last-child { margin-bottom: 0; }
+    .tech-list strong { color: var(--text); }
+
+    /* Resource Placeholder Cards */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+    .mini-card h4 { font-size: 1rem; margin-bottom: 0.35rem; }
+    .mini-card p { font-size: 0.85rem; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+        text-align: left;
+      }
+      .hero-photo {
+        width: 100%;
+        max-width: 280px;
+        height: 300px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#home" class="brand">
+        <div class="monogram">MD</div>
+        <div class="brand-text">
+          <h1>CE Interactive Solver Portal</h1>
+          <p>Organized Coursework, Formula Guides, Modules &amp; Live Calculators</p>
+        </div>
+      </a>
+      <nav>
+        <a href="#home" class="active">Home</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#formulas">Formula Sheets</a>
+        <a href="#modules">Modules</a>
+        <a href="#solvers">Interactive Solvers</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home / Profile Hero -->
+    <section id="home" class="hero">
+      <div>
+        <span class="eyebrow">Civil Engineering Digital Workspace</span>
+        <h2>Interactive Engineering Problem Solvers</h2>
+        <p>
+          A centralized web directory featuring standalone HTML/JavaScript engineering calculators
+          built with SI units, dynamic SVG diagrams, and real-time step-by-step computations.
+        </p>
+
+        <div class="student-meta">
+          <div class="meta-pill"><span>Student:</span> Mika Dalisay</div>
+          <div class="meta-pill"><span>SR Code:</span> 24-0400211</div>
+          <div class="meta-pill"><span>Program:</span> BS Civil Engineering</div>
+        </div>
+
+        <div class="social-links">
+          <a href="#solvers" class="btn btn-primary">Browse Solvers</a>
+          <a href="https://www.facebook.com/dalisaymika/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Facebook</a>
+          <a href="https://www.instagram.com/_yumbrella/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>
+        </div>
+      </div>
+
+      <img src="profile.jpg" alt="Mika Dalisay" class="hero-photo" />
+    </section>
+
+    <!-- Interactive Problem Solvers Directory -->
+    <section id="solvers">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Solver Directory</span>
+          <h3>Interactive Problem Solvers</h3>
+          <p>Complete index of standalone engineering calculators organized by course topic.</p>
+        </div>
+        <div class="status-count">3 ASSIGNED &bull; READY TO PUBLISH</div>
+      </div>
+
+      <!-- Subject Filter Buttons -->
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterSolvers('all', this)">All Subjects</button>
+        <button class="filter-btn" onclick="filterSolvers('topic1', this)">Topic 1</button>
+        <button class="filter-btn" onclick="filterSolvers('topic2', this)">Topic 2</button>
+        <button class="filter-btn" onclick="filterSolvers('topic3', this)">Topic 3</button>
+      </div>
+
+      <!-- 3 Solver Cards (Update href, filename, and titles once your 3 files are created) -->
+      <div class="grid" id="solver-grid">
+        <!-- Problem P1 -->
+        <article class="card" data-subject="topic1">
+          <div>
+            <div class="card-tags">
+              <span class="tag-id">P1 &bull; SOLVER</span>
+              <span class="tag-subject">TOPIC 1</span>
+            </div>
+            <h4>Problem P1: [Insert Problem Title]</h4>
+            <p>Self-contained HTML/JS solver featuring SI units, live intermediate steps, and an SVG sketch.</p>
+            <ul class="tech-list">
+              <li><strong>File:</strong> section-topic-p1-dalisay.html</li>
+              <li><strong>DOM ID:</strong> solver-p1</li>
+              <li><strong>Function:</strong> solveP1()</li>
+            </ul>
+          </div>
+          <a href="section-topic-p1-dalisay.html" class="btn btn-primary">Open P1 Solver</a>
+        </article>
+
+        <!-- Problem P2 -->
+        <article class="card" data-subject="topic2">
+          <div>
+            <div class="card-tags">
+              <span class="tag-id">P2 &bull; SOLVER</span>
+              <span class="tag-subject">TOPIC 2</span>
+            </div>
+            <h4>Problem P2: [Insert Problem Title]</h4>
+            <p>Self-contained HTML/JS solver featuring SI units, live intermediate steps, and an SVG sketch.</p>
+            <ul class="tech-list">
+              <li><strong>File:</strong> section-topic-p2-dalisay.html</li>
+              <li><strong>DOM ID:</strong> solver-p2</li>
+              <li><strong>Function:</strong> solveP2()</li>
+            </ul>
+          </div>
+          <a href="section-topic-p2-dalisay.html" class="btn btn-primary">Open P2 Solver</a>
+        </article>
+
+        <!-- Problem P3 -->
+        <article class="card" data-subject="topic3">
+          <div>
+            <div class="card-tags">
+              <span class="tag-id">P3 &bull; SOLVER</span>
+              <span class="tag-subject">TOPIC 3</span>
+            </div>
+            <h4>Problem P3: [Insert Problem Title]</h4>
+            <p>Self-contained HTML/JS solver featuring SI units, live intermediate steps, and an SVG sketch.</p>
+            <ul class="tech-list">
+              <li><strong>File:</strong> section-topic-p3-dalisay.html</li>
+              <li><strong>DOM ID:</strong> solver-p3</li>
+              <li><strong>Function:</strong> solveP3()</li>
+            </ul>
+          </div>
+          <a href="section-topic-p3-dalisay.html" class="btn btn-primary">Open P3 Solver</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Subjects, Formula Sheets & Modules Sections -->
+    <section id="subjects">
+      <div class="section-head">
+        <div>
+          <h3>Subjects &amp; Study Resources</h3>
+          <p>Quick folders for coursework references, formula sheets, and lecture modules.</p>
+        </div>
+      </div>
+      <div class="mini-grid">
+        <div class="mini-card" id="formulas">
+          <h4>Formula Sheets</h4>
+          <p>Compiled SI equations, constants, and quick-reference engineering relationships.</p>
+        </div>
+        <div class="mini-card" id="modules">
+          <h4>Lecture Modules</h4>
+          <p>Organized course handouts, problem sets, and exam review materials.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Course Directory</h4>
+          <p>Structured folders for Civil Engineering subjects and special project deliverables.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Mika Dalisay (SR Code: 24-0400211) &bull; Batangas State University — The National Engineering University. For educational purposes.
+  </footer>
+
+  <script>
+    function filterSolvers(category, clickedBtn) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      clickedBtn.classList.add('active');
+
+      document.querySelectorAll('#solver-grid .card').forEach(card => {
+        if (category === 'all' || card.dataset.subject === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
