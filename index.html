@@ -3,29 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mika Dalisay — Civil Engineering Problem Solver Hub</title>
+  <title>Problem P1: Hydrostatic Force on Sloped Concrete Dam — Mika Dalisay</title>
   <style>
-    /* =========================================================
-       YELLOW ENGINEERING THEME
-    ========================================================= */
     :root {
-      --bg: #fefce8;            /* Soft warm cream-yellow background */
-      --surface: #ffffff;       /* Crisp white cards */
-      --surface-alt: #fef9c3;   /* Light yellow tint */
-      --border: #fde047;        /* Yellow card borders */
-      --primary: #eab308;       /* Golden Yellow */
-      --primary-dark: #ca8a04;  /* Deeper Amber-Yellow on hover */
-      --accent-dark: #1c1917;   /* Rich charcoal for contrast */
+      --bg: #fefce8;
+      --surface: #ffffff;
+      --surface-alt: #fef9c3;
+      --border: #fde047;
+      --primary: #eab308;
+      --primary-dark: #ca8a04;
+      --accent-dark: #1c1917;
       --text: #1c1917;
       --muted: #57534e;
       --badge-bg: #fef08a;
       --badge-text: #854d0e;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #b91c1c;
       --radius: 14px;
       --shadow: 0 8px 24px rgba(133, 77, 14, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
@@ -33,12 +32,11 @@
       line-height: 1.6;
     }
 
-    /* Top Header & Navigation */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 2px solid var(--primary);
     }
@@ -55,443 +53,504 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.75rem;
       text-decoration: none;
       color: var(--text);
     }
     .monogram {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       background: var(--primary);
       color: var(--accent-dark);
       display: grid;
       place-items: center;
       font-weight: 900;
-      letter-spacing: 0.04em;
-      font-size: 1rem;
-      box-shadow: 0 4px 10px rgba(234, 179, 8, 0.35);
+      font-size: 0.95rem;
     }
-    .brand-text h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
-    .brand-text p { font-size: 0.78rem; color: var(--muted); }
+    .brand-text h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; }
+    .brand-text p { font-size: 0.76rem; color: var(--muted); }
 
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 0.45rem 0.85rem;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
       border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid var(--primary);
+      background: var(--surface);
+      color: var(--accent-dark);
       transition: 0.2s ease;
     }
-    nav a:hover, nav a.active {
-      color: var(--accent-dark);
-      background: var(--badge-bg);
-    }
+    .btn:hover { background: var(--badge-bg); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
 
-    /* Main Container */
     main {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 2.25rem 1.25rem 4rem;
+      padding: 2rem 1.25rem 4rem;
     }
-    section { margin-bottom: 3.5rem; scroll-margin-top: 90px; }
 
-    /* Hero / Home Banner */
-    .hero {
-      background: linear-gradient(135deg, #ffffff 0%, #fef9c3 100%);
+    .solver-card {
+      background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 2.25rem;
+      padding: 2rem;
       box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2rem;
-      align-items: center;
     }
+
     .eyebrow {
       display: inline-block;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--badge-text);
       background: var(--badge-bg);
-      padding: 0.3rem 0.75rem;
+      padding: 0.28rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 0.8rem;
-    }
-    .hero h2 { font-size: 2rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.65rem; }
-    .hero p { color: var(--muted); max-width: 600px; margin-bottom: 1.25rem; }
-
-    .hero-photo {
-      width: 225px;
-      height: 285px;
-      object-fit: cover;
-      border-radius: var(--radius);
-      border: 3px solid var(--primary);
-      box-shadow: 0 12px 24px rgba(133, 77, 14, 0.18);
-      display: block;
+      margin-bottom: 0.65rem;
     }
 
-    .student-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.35rem;
-    }
-    .meta-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.8rem;
+    h2 { font-size: 1.65rem; font-weight: 800; margin-bottom: 0.75rem; }
+    .problem-statement {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.2rem;
       border-radius: 8px;
-      font-size: 0.83rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 1.75rem;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 1.75rem;
+    }
+
+    .panel {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .panel h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .input-group { margin-bottom: 0.9rem; }
+    .input-group:last-of-type { margin-bottom: 0; }
+    .input-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .unit-tag { color: var(--muted); font-weight: 600; }
+    .input-group input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .input-group input:focus { border-color: var(--primary-dark); }
+
+    .error-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      font-size: 0.85rem;
       font-weight: 600;
     }
-    .meta-pill span { color: var(--muted); font-weight: 500; }
 
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.62rem 1.15rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1.5px solid transparent;
-      transition: 0.2s ease;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: var(--accent-dark);
-    }
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      color: #ffffff;
-    }
-    .btn-outline {
+    /* SVG Diagram Box */
+    .svg-wrap {
       background: var(--surface);
-      border-color: var(--primary);
-      color: var(--accent-dark);
-    }
-    .btn-outline:hover {
-      background: var(--badge-bg);
-    }
-
-    /* Section Headings */
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-    .section-head h3 { font-size: 1.5rem; font-weight: 800; }
-    .section-head p { color: var(--muted); font-size: 0.92rem; }
-    .status-count {
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--badge-text);
-      background: var(--badge-bg);
       border: 1px solid var(--border);
-      padding: 0.38rem 0.85rem;
-      border-radius: 999px;
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      max-height: 310px;
+      display: block;
+      margin: 0 auto;
     }
 
-    /* Filter Pills */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
+    /* Final Results Highlight */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
     }
-    .filter-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1.5px solid var(--border);
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s ease;
+    .result-box {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
     }
-    .filter-btn:hover, .filter-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
+    .result-box.primary-result {
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+    }
+    .result-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--badge-text);
+      margin-bottom: 0.25rem;
+    }
+    .result-value {
+      font-size: 1.45rem;
+      font-weight: 900;
       color: var(--accent-dark);
     }
+    .result-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
 
-    /* Solver Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
-      gap: 1.25rem;
-    }
-    .card {
-      background: var(--surface);
+    /* Step-by-Step Solution */
+    .steps-panel {
+      background: var(--bg);
       border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.45rem;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      border-radius: 12px;
+      padding: 1.35rem;
     }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--primary-dark);
-    }
-    .card-tags {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+    .steps-panel h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 1rem; }
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
       margin-bottom: 0.75rem;
     }
-    .tag-id {
+    .step-item:last-child { margin-bottom: 0; }
+    .step-title {
+      font-size: 0.84rem;
+      font-weight: 800;
       color: var(--badge-text);
-      background: var(--badge-bg);
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
+      margin-bottom: 0.2rem;
     }
-    .tag-subject { color: var(--muted); align-self: center; }
-    .card h4 { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.45rem; }
-    .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem; }
-
-    .tech-list {
-      list-style: none;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem;
-      margin-bottom: 1.2rem;
-      font-size: 0.8rem;
+    .step-math {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--muted);
+      font-size: 0.86rem;
+      color: var(--text);
+      word-break: break-word;
     }
-    .tech-list li { margin-bottom: 0.25rem; word-break: break-all; }
-    .tech-list li:last-child { margin-bottom: 0; }
-    .tech-list strong { color: var(--text); }
-
-    /* Resource Folders */
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
-    }
-    .mini-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      box-shadow: var(--shadow);
-    }
-    .mini-card h4 { font-size: 1.02rem; font-weight: 800; margin-bottom: 0.35rem; }
-    .mini-card p { font-size: 0.86rem; color: var(--muted); }
 
     footer {
       border-top: 2px solid var(--border);
       background: var(--surface);
-      padding: 1.75rem 1.25rem;
+      padding: 1.5rem 1.25rem;
       text-align: center;
       color: var(--muted);
       font-size: 0.84rem;
-      font-weight: 500;
     }
 
-    @media (max-width: 720px) {
-      .hero { grid-template-columns: 1fr; padding: 1.5rem; }
-      .hero-photo { width: 100%; max-width: 270px; height: 295px; margin: 0 auto; }
+    @media (max-width: 820px) {
+      .layout-grid { grid-template-columns: 1fr; }
+      .solver-card { padding: 1.25rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation Header -->
   <header>
     <div class="nav-wrap">
-      <a href="#home" class="brand">
+      <a href="index.html" class="brand">
         <div class="monogram">MD</div>
         <div class="brand-text">
           <h1>Civil Engineering Problem Solver Hub</h1>
-          <p>Structured Subject Folders, Formula Sheets, Modules &amp; Interactive Problem Solvers</p>
+          <p>Mika Dalisay &bull; SR Code: 24-0400211</p>
         </div>
       </a>
-      <nav>
-        <a href="#home" class="active">Home</a>
-        <a href="#subjects">Subjects</a>
-        <a href="#formulas">Formula Sheets</a>
-        <a href="#modules">Modules</a>
-        <a href="#solvers">Interactive Problem Solvers</a>
-      </nav>
+      <a href="index.html" class="btn">&larr; Back to Hub</a>
     </div>
   </header>
 
   <main>
-    <!-- Home / Profile Hero -->
-    <section id="home" class="hero">
-      <div>
-        <span class="eyebrow">Civil Engineering Digital Workspace</span>
-        <h2>Interactive Engineering Problem Solvers</h2>
-        <p>
-          A centralized web directory featuring standalone HTML/JavaScript engineering calculators
-          built with SI units, dynamic SVG diagrams, and real-time step-by-step computations.
-        </p>
+    <section id="solver-p1" class="solver-card">
+      <span class="eyebrow">Problem P1 &bull; Fluid Mechanics / Hydrostatic Forces</span>
+      <h2>Problem P1: Hydrostatic Force on a Sloped Concrete Dam</h2>
 
-        <div class="student-meta">
-          <div class="meta-pill"><span>Student:</span> Mika Dalisay</div>
-          <div class="meta-pill"><span>SR Code:</span> 24-0400211</div>
-          <div class="meta-pill"><span>Program:</span> BS Civil Engineering</div>
-        </div>
-
-        <div class="social-links">
-          <a href="#solvers" class="btn btn-primary">Explore Solvers</a>
-          <a href="https://www.facebook.com/dalisaymika/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Facebook</a>
-          <a href="https://www.instagram.com/_yumbrella/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>
-        </div>
+      <div class="problem-statement">
+        A concrete dam features a gradually sloped upstream face <strong>AB</strong> submerged in water to increase the base friction along <strong>BD</strong> via hydrostatic pressure. The sloped face <strong>AB</strong> spans a vertical water depth of <strong>a</strong> m and a horizontal run of <strong>b</strong> m. Determine the magnitude of the resultant hydrostatic force acting on face <strong>AB</strong> if the dam has a width of <strong>c</strong> m and the water has a density of <strong>d</strong> kg/m&sup3;.
       </div>
 
-      <img src="profile.jpg" alt="Mika Dalisay" class="hero-photo" />
-    </section>
+      <div class="layout-grid">
+        <!-- Inputs Panel -->
+        <div class="panel">
+          <h3>
+            <span>Given Parameters (SI Units)</span>
+            <button type="button" class="btn btn-primary" onclick="resetP1()" style="padding:0.35rem 0.7rem; font-size:0.78rem;">Reset</button>
+          </h3>
 
-    <!-- Interactive Problem Solvers Directory -->
-    <section id="solvers">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">ALL CREATED SOLVERS</span>
-          <h3>Interactive Problem Solvers</h3>
-          <p>Overall directory of every interactive problem solver created across all subjects.</p>
-        </div>
-        <div class="status-count">3 ASSIGNED &bull; READY TO PUBLISH</div>
-      </div>
-
-      <!-- Subject Filter Buttons -->
-      <div class="filters">
-        <button class="filter-btn active" onclick="filterSolvers('all', this)">All Subjects</button>
-        <button class="filter-btn" onclick="filterSolvers('subject1', this)">Subject 1</button>
-        <button class="filter-btn" onclick="filterSolvers('subject2', this)">Subject 2</button>
-        <button class="filter-btn" onclick="filterSolvers('subject3', this)">Subject 3</button>
-      </div>
-
-      <!-- 3 Solver Cards -->
-      <div class="grid" id="solver-grid">
-        <!-- Problem P1 -->
-        <article class="card" data-subject="subject1">
-          <div>
-            <div class="card-tags">
-              <span class="tag-id">P1 &bull; SOLVER</span>
-              <span class="tag-subject">SUBJECT 1</span>
-            </div>
-            <h4>Problem P1: [Insert Problem Title]</h4>
-            <p>Standalone HTML/JS calculator with SI units, live steps, and SVG diagram.</p>
-            <ul class="tech-list">
-              <li><strong>File:</strong> section-topic-p1-dalisay.html</li>
-              <li><strong>DOM ID:</strong> solver-p1</li>
-              <li><strong>Function:</strong> solveP1()</li>
-            </ul>
+          <div class="input-group">
+            <label for="p1-a">Vertical Water Depth (a) <span class="unit-tag">m</span></label>
+            <input type="number" id="p1-a" value="6" step="any" min="0.01" oninput="solveP1()" />
           </div>
-          <a href="section-topic-p1-dalisay.html" class="btn btn-primary">Launch P1 Solver</a>
-        </article>
 
-        <!-- Problem P2 -->
-        <article class="card" data-subject="subject2">
-          <div>
-            <div class="card-tags">
-              <span class="tag-id">P2 &bull; SOLVER</span>
-              <span class="tag-subject">SUBJECT 2</span>
-            </div>
-            <h4>Problem P2: [Insert Problem Title]</h4>
-            <p>Standalone HTML/JS calculator with SI units, live steps, and SVG diagram.</p>
-            <ul class="tech-list">
-              <li><strong>File:</strong> section-topic-p2-dalisay.html</li>
-              <li><strong>DOM ID:</strong> solver-p2</li>
-              <li><strong>Function:</strong> solveP2()</li>
-            </ul>
+          <div class="input-group">
+            <label for="p1-b">Horizontal Run of Face AB (b) <span class="unit-tag">m</span></label>
+            <input type="number" id="p1-b" value="4" step="any" min="0" oninput="solveP1()" />
           </div>
-          <a href="section-topic-p2-dalisay.html" class="btn btn-primary">Launch P2 Solver</a>
-        </article>
 
-        <!-- Problem P3 -->
-        <article class="card" data-subject="subject3">
-          <div>
-            <div class="card-tags">
-              <span class="tag-id">P3 &bull; SOLVER</span>
-              <span class="tag-subject">SUBJECT 3</span>
-            </div>
-            <h4>Problem P3: [Insert Problem Title]</h4>
-            <p>Standalone HTML/JS calculator with SI units, live steps, and SVG diagram.</p>
-            <ul class="tech-list">
-              <li><strong>File:</strong> section-topic-p3-dalisay.html</li>
-              <li><strong>DOM ID:</strong> solver-p3</li>
-              <li><strong>Function:</strong> solveP3()</li>
-            </ul>
+          <div class="input-group">
+            <label for="p1-c">Width of Dam (c) <span class="unit-tag">m</span></label>
+            <input type="number" id="p1-c" value="10" step="any" min="0.01" oninput="solveP1()" />
           </div>
-          <a href="section-topic-p3-dalisay.html" class="btn btn-primary">Launch P3 Solver</a>
-        </article>
-      </div>
-    </section>
 
-    <!-- Subjects, Formula Sheets & Modules Sections -->
-    <section id="subjects">
-      <div class="section-head">
-        <div>
-          <h3>Subjects &amp; Study Resources</h3>
-          <p>Structured folders for coursework references, formula sheets, and lecture modules.</p>
+          <div class="input-group">
+            <label for="p1-d">Water Density (d) <span class="unit-tag">kg/m&sup3;</span></label>
+            <input type="number" id="p1-d" value="1000" step="any" min="1" oninput="solveP1()" />
+          </div>
+
+          <div id="p1-error" class="error-box"></div>
+        </div>
+
+        <!-- SVG Diagram Panel -->
+        <div class="panel">
+          <h3><span>Schematic Diagram (Section View)</span><span class="unit-tag">g = 9.81 m/s&sup2;</span></h3>
+          <div class="svg-wrap">
+            <svg id="p1-svg" viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg" aria-label="Concrete dam hydrostatic force diagram">
+              <defs>
+                <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                </marker>
+                <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#57534e" />
+                </marker>
+              </defs>
+
+              <!-- Water Body -->
+              <polygon points="40,65 180,65 260,215 40,215" fill="#bae6fd" opacity="0.75" />
+              <line x1="40" y1="65" x2="180" y2="65" stroke="#0284c7" stroke-width="2.5" />
+              <!-- Water Surface Triangle Symbol -->
+              <polygon points="90,65 98,55 82,55" fill="#0284c7" />
+              <line x1="82" y1="70" x2="98" y2="70" stroke="#0284c7" stroke-width="1.5" />
+              <text x="108" y="56" font-size="11" font-weight="700" fill="#0369a1">Water Surface</text>
+
+              <!-- Concrete Dam Body (A-B-D-C) -->
+              <polygon points="180,65 260,215 390,215 360,65" fill="#d6d3d1" stroke="#44403c" stroke-width="2.2" />
+              <text x="295" y="150" font-size="12" font-weight="800" fill="#44403c" text-anchor="middle">CONCRETE</text>
+              <text x="295" y="166" font-size="12" font-weight="800" fill="#44403c" text-anchor="middle">DAM</text>
+
+              <!-- Ground / Base Line BD -->
+              <line x1="25" y1="215" x2="435" y2="215" stroke="#1c1917" stroke-width="2.5" />
+
+              <!-- Sloped Face AB Highlight -->
+              <line x1="180" y1="65" x2="260" y2="215" stroke="#ca8a04" stroke-width="4" />
+
+              <!-- Corner Labels -->
+              <circle cx="180" cy="65" r="3.5" fill="#1c1917" />
+              <text x="176" y="55" font-size="13" font-weight="800" fill="#1c1917">A</text>
+
+              <circle cx="260" cy="215" r="3.5" fill="#1c1917" />
+              <text x="255" y="232" font-size="13" font-weight="800" fill="#1c1917">B</text>
+
+              <circle cx="390" cy="215" r="3.5" fill="#1c1917" />
+              <text x="386" y="232" font-size="13" font-weight="800" fill="#1c1917">D</text>
+
+              <!-- Resultant Hydrostatic Force Vector F_R (acting at 2/3 down AB, perpendicular to AB) -->
+              <line x1="168" y1="201" x2="229" y2="168" stroke="#dc2626" stroke-width="3" marker-end="url(#arrow-red)" />
+              <text x="115" y="198" font-size="13" font-weight="800" fill="#dc2626" id="p1-svg-fr">FR</text>
+
+              <!-- Dimension: Vertical Depth a -->
+              <line x1="55" y1="68" x2="55" y2="212" stroke="#57534e" stroke-width="1.3" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />
+              <text x="62" y="145" font-size="12" font-weight="700" fill="#1c1917" id="p1-svg-a">a = 6 m</text>
+
+              <!-- Dimension: Horizontal Run b -->
+              <line x1="180" y1="215" x2="180" y2="255" stroke="#57534e" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="260" y1="215" x2="260" y2="255" stroke="#57534e" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="183" y1="248" x2="257" y2="248" stroke="#57534e" stroke-width="1.3" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />
+              <text x="220" y="266" font-size="12" font-weight="700" fill="#1c1917" text-anchor="middle" id="p1-svg-b">b = 4 m</text>
+
+              <!-- Width Note -->
+              <text x="325" y="266" font-size="11" font-weight="700" fill="#57534e" id="p1-svg-c">Width c = 10 m</text>
+            </svg>
+          </div>
         </div>
       </div>
-      <div class="mini-grid">
-        <div class="mini-card" id="formulas">
-          <h4>Formula Sheets</h4>
-          <p>Compiled SI equations, constants, and quick-reference engineering relationships.</p>
+
+      <!-- Final Outputs -->
+      <div class="results-grid">
+        <div class="result-box primary-result">
+          <div class="result-label">Resultant Hydrostatic Force (F<sub>R</sub>)</div>
+          <div class="result-value" id="p1-out-FR">—</div>
+          <div class="result-sub" id="p1-out-FR-N">—</div>
         </div>
-        <div class="mini-card" id="modules">
-          <h4>Lecture Modules</h4>
-          <p>Organized course handouts, problem sets, and exam review materials.</p>
+        <div class="result-box">
+          <div class="result-label">Horizontal Component (F<sub>H</sub>)</div>
+          <div class="result-value" id="p1-out-FH">—</div>
+          <div class="result-sub">Acting horizontally to the right</div>
         </div>
-        <div class="mini-card">
-          <h4>Subject Folders</h4>
-          <p>Structured folders for Civil Engineering subjects and special project deliverables.</p>
+        <div class="result-box">
+          <div class="result-label">Vertical Component (F<sub>V</sub>)</div>
+          <div class="result-value" id="p1-out-FV">—</div>
+          <div class="result-sub">Acting downward (adds base friction)</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Sloped Length (L<sub>AB</sub>) &amp; Angle (&theta;)</div>
+          <div class="result-value" id="p1-out-L">—</div>
+          <div class="result-sub" id="p1-out-theta">—</div>
+        </div>
+      </div>
+
+      <!-- Live Intermediate Steps -->
+      <div class="steps-panel">
+        <h3>Step-by-Step Solution</h3>
+        <div class="step-item">
+          <div class="step-title">Step 1: Specific Weight of Water (&gamma;)</div>
+          <div class="step-math" id="p1-step-1">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 2: Sloped Length (L<sub>AB</sub>) and Submerged Area (A)</div>
+          <div class="step-math" id="p1-step-2">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 3: Centroid Depth (h&#772;) and Average Pressure (p<sub>c</sub>)</div>
+          <div class="step-math" id="p1-step-3">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 4: Resultant Hydrostatic Force (F<sub>R</sub>)</div>
+          <div class="step-math" id="p1-step-4">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 5: Component Verification (F<sub>H</sub>, F<sub>V</sub>) &amp; Center of Pressure</div>
+          <div class="step-math" id="p1-step-5">—</div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    &copy; 2026 Mika Dalisay (SR Code: 24-0400211) &bull; Batangas State University — The National Engineering University. For educational use.
+    &copy; 2026 Mika Dalisay (SR Code: 24-0400211) &bull; Problem P1 Standalone Interactive Solver
   </footer>
 
   <script>
-    function filterSolvers(category, clickedBtn) {
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      clickedBtn.classList.add('active');
-
-      document.querySelectorAll('#solver-grid .card').forEach(card => {
-        if (category === 'all' || card.dataset.subject === category) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
+    function fmt(val, dec = 2) {
+      return Number(val).toLocaleString('en-US', {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
       });
     }
+
+    function resetP1() {
+      document.getElementById('p1-a').value = 6;
+      document.getElementById('p1-b').value = 4;
+      document.getElementById('p1-c').value = 10;
+      document.getElementById('p1-d').value = 1000;
+      solveP1();
+    }
+
+    function solveP1() {
+      const a = parseFloat(document.getElementById('p1-a').value);
+      const b = parseFloat(document.getElementById('p1-b').value);
+      const c = parseFloat(document.getElementById('p1-c').value);
+      const d = parseFloat(document.getElementById('p1-d').value);
+      const g = 9.81;
+
+      const errBox = document.getElementById('p1-error');
+      const outIds = [
+        'p1-out-FR', 'p1-out-FR-N', 'p1-out-FH', 'p1-out-FV',
+        'p1-out-L', 'p1-out-theta',
+        'p1-step-1', 'p1-step-2', 'p1-step-3', 'p1-step-4', 'p1-step-5'
+      ];
+
+      // Validation against NaN, negative values, or zero dimensions
+      if (isNaN(a) || isNaN(b) || isNaN(c) || isNaN(d)) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Invalid input: Please enter valid numerical values for all fields.';
+        outIds.forEach(id => document.getElementById(id).textContent = '—');
+        return;
+      }
+      if (a <= 0 || b < 0 || c <= 0 || d <= 0) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Invalid geometry/density: Depth (a), Width (c), and Density (d) must be greater than 0, and Horizontal Run (b) must be 0 or greater.';
+        outIds.forEach(id => document.getElementById(id).textContent = '—');
+        return;
+      }
+
+      errBox.style.display = 'none';
+
+      // Calculations (SI Units)
+      const gamma_N = d * g;                    // N/m^3
+      const gamma_kN = gamma_N / 1000;          // kN/m^3
+      const L = Math.hypot(a, b);               // m
+      const thetaDeg = b === 0 ? 90 : (Math.atan(a / b) * 180) / Math.PI; // deg
+      const A = L * c;                          // m^2
+      const hBar = a / 2;                       // m
+      const pc_kPa = gamma_kN * hBar;           // kPa (kN/m^2)
+
+      const FR_kN = pc_kPa * A;                 // kN
+      const FR_N = FR_kN * 1000;                // N
+      const FH_kN = 0.5 * gamma_kN * a * a * c; // kN
+      const FV_kN = 0.5 * gamma_kN * a * b * c; // kN
+      const yp = (2 / 3) * L;                   // m along AB from A
+      const hp = (2 / 3) * a;                   // m vertical depth from A
+
+      // Update Final Outputs
+      document.getElementById('p1-out-FR').textContent = `${fmt(FR_kN, 2)} kN`;
+      document.getElementById('p1-out-FR-N').textContent = `${fmt(FR_N, 2)} N (${fmt(FR_kN / 1000, 4)} MN)`;
+      document.getElementById('p1-out-FH').textContent = `${fmt(FH_kN, 2)} kN`;
+      document.getElementById('p1-out-FV').textContent = `${fmt(FV_kN, 2)} kN`;
+      document.getElementById('p1-out-L').textContent = `${fmt(L, 3)} m`;
+      document.getElementById('p1-out-theta').textContent = `Inclination θ = ${fmt(thetaDeg, 2)} deg from horizontal`;
+
+      // Update SVG Labels
+      document.getElementById('p1-svg-a').textContent = `a = ${a} m`;
+      document.getElementById('p1-svg-b').textContent = `b = ${b} m`;
+      document.getElementById('p1-svg-c').textContent = `Width c = ${c} m`;
+      document.getElementById('p1-svg-fr').textContent = `FR = ${fmt(FR_kN, 1)} kN`;
+
+      // Update Step-by-Step Explanations
+      document.getElementById('p1-step-1').textContent =
+        `γ = d × g = ${fmt(d, 2)} kg/m³ × 9.81 m/s² = ${fmt(gamma_N, 2)} N/m³ = ${fmt(gamma_kN, 4)} kN/m³`;
+
+      document.getElementById('p1-step-2').textContent =
+        `L = √(a² + b²) = √(${a}² + ${b}²) = ${fmt(L, 4)} m  |  A = L × c = ${fmt(L, 4)} × ${c} = ${fmt(A, 4)} m²`;
+
+      document.getElementById('p1-step-3').textContent =
+        `h̄ = a / 2 = ${a} / 2 = ${fmt(hBar, 3)} m  |  p_c = γ × h̄ = ${fmt(gamma_kN, 4)} × ${fmt(hBar, 3)} = ${fmt(pc_kPa, 3)} kPa`;
+
+      document.getElementById('p1-step-4').textContent =
+        `F_R = p_c × A = ${fmt(pc_kPa, 3)} kN/m² × ${fmt(A, 4)} m² = ${fmt(FR_kN, 2)} kN (${fmt(FR_N, 2)} N)`;
+
+      document.getElementById('p1-step-5').textContent =
+        `F_H = ½γa²c = ${fmt(FH_kN, 2)} kN, F_V = ½γabc = ${fmt(FV_kN, 2)} kN  |  Check: √(F_H² + F_V²) = ${fmt(Math.hypot(FH_kN, FV_kN), 2)} kN  |  Center of pressure: y_p = (2/3)L = ${fmt(yp, 3)} m from A (depth h_p = ${fmt(hp, 3)} m)`;
+    }
+
+    // Run on initial page load
+    solveP1();
   </script>
 </body>
 </html>
