@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mika Dalisay — Civil Engineering Problem Solver Hub</title>
+  <title>Problem P3: Volumetric Flow Rate in an Oil Siphon</title>
   <style>
     :root {
       --bg: #fefce8;
@@ -17,12 +17,17 @@
       --muted: #57534e;
       --badge-bg: #fef08a;
       --badge-text: #854d0e;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #b91c1c;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-text: #9a3412;
       --radius: 14px;
       --shadow: 0 8px 24px rgba(133, 77, 14, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
@@ -34,7 +39,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 2px solid var(--primary);
     }
@@ -51,266 +56,245 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.75rem;
       text-decoration: none;
       color: var(--text);
     }
     .monogram {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       background: var(--primary);
       color: var(--accent-dark);
       display: grid;
       place-items: center;
       font-weight: 900;
-      letter-spacing: 0.04em;
-      font-size: 1rem;
-      box-shadow: 0 4px 10px rgba(234, 179, 8, 0.35);
+      font-size: 0.95rem;
     }
-    .brand-text h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
-    .brand-text p { font-size: 0.78rem; color: var(--muted); }
+    .brand-text h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; }
+    .brand-text p { font-size: 0.76rem; color: var(--muted); }
 
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 0.45rem 0.85rem;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
       border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid var(--primary);
+      background: var(--surface);
+      color: var(--accent-dark);
       transition: 0.2s ease;
     }
-    nav a:hover, nav a.active {
-      color: var(--accent-dark);
-      background: var(--badge-bg);
-    }
+    .btn:hover { background: var(--badge-bg); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
 
     main {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 2.25rem 1.25rem 4rem;
+      padding: 2rem 1.25rem 4rem;
     }
-    section { margin-bottom: 3.5rem; scroll-margin-top: 90px; }
 
-    .hero {
-      background: linear-gradient(135deg, #ffffff 0%, #fef9c3 100%);
+    .solver-card {
+      background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 2.25rem;
+      padding: 2rem;
       box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2rem;
-      align-items: center;
     }
+
     .eyebrow {
       display: inline-block;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--badge-text);
       background: var(--badge-bg);
-      padding: 0.3rem 0.75rem;
+      padding: 0.28rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 0.8rem;
-    }
-    .hero h2 { font-size: 2rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.65rem; }
-    .hero p { color: var(--muted); max-width: 600px; margin-bottom: 1.25rem; }
-
-    .hero-photo {
-      width: 225px;
-      height: 285px;
-      object-fit: cover;
-      border-radius: var(--radius);
-      border: 3px solid var(--primary);
-      box-shadow: 0 12px 24px rgba(133, 77, 14, 0.18);
-      display: block;
+      margin-bottom: 0.65rem;
     }
 
-    .student-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.35rem;
-    }
-    .meta-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.8rem;
+    h2 { font-size: 1.65rem; font-weight: 800; margin-bottom: 0.75rem; }
+    .problem-statement {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.2rem;
       border-radius: 8px;
-      font-size: 0.83rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 1.75rem;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 1.75rem;
+    }
+
+    .panel {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .panel h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.82rem;
+    }
+    .input-group.full { grid-column: 1 / -1; }
+    .input-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.26rem;
+      gap: 0.4rem;
+    }
+    .unit-tag { color: var(--muted); font-weight: 600; font-size: 0.78rem; flex-shrink: 0; }
+    .input-group input {
+      width: 100%;
+      padding: 0.54rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .input-group input:focus { border-color: var(--primary-dark); }
+
+    .error-box, .warn-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
       font-weight: 600;
     }
-    .meta-pill span { color: var(--muted); font-weight: 500; }
+    .error-box {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
 
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.62rem 1.15rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1.5px solid transparent;
-      transition: 0.2s ease;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: var(--accent-dark);
-    }
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      color: #ffffff;
-    }
-    .btn-outline {
+    .svg-wrap {
       background: var(--surface);
-      border-color: var(--primary);
-      color: var(--accent-dark);
-    }
-    .btn-outline:hover {
-      background: var(--badge-bg);
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-    .section-head h3 { font-size: 1.5rem; font-weight: 800; }
-    .section-head p { color: var(--muted); font-size: 0.92rem; }
-    .status-count {
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--badge-text);
-      background: var(--badge-bg);
       border: 1px solid var(--border);
-      padding: 0.38rem 0.85rem;
-      border-radius: 999px;
+      border-radius: 10px;
+      padding: 0.65rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
     }
-    .filter-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1.5px solid var(--border);
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s ease;
+    .result-box {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
     }
-    .filter-btn:hover, .filter-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
+    .result-box.primary-result {
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+    }
+    .result-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--badge-text);
+      margin-bottom: 0.25rem;
+    }
+    .keep-case { text-transform: none; }
+    .result-value {
+      font-size: 1.42rem;
+      font-weight: 900;
       color: var(--accent-dark);
     }
+    .result-sub {
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
-      gap: 1.25rem;
-    }
-    .card {
-      background: var(--surface);
+    .steps-panel {
+      background: var(--bg);
       border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.45rem;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      border-radius: 12px;
+      padding: 1.35rem;
     }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--primary-dark);
-    }
-    .card-tags {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+    .steps-panel h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 1rem; }
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
       margin-bottom: 0.75rem;
     }
-    .tag-id {
+    .step-item:last-child { margin-bottom: 0; }
+    .step-title {
+      font-size: 0.84rem;
+      font-weight: 800;
       color: var(--badge-text);
-      background: var(--badge-bg);
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
+      margin-bottom: 0.2rem;
     }
-    .tag-subject { color: var(--muted); align-self: center; }
-    .card h4 { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.45rem; }
-    .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem; }
-
-    .tech-list {
-      list-style: none;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem;
-      margin-bottom: 1.2rem;
-      font-size: 0.8rem;
+    .step-math {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--muted);
+      font-size: 0.85rem;
+      color: var(--text);
+      word-break: break-word;
     }
-    .tech-list li { margin-bottom: 0.25rem; word-break: break-all; }
-    .tech-list li:last-child { margin-bottom: 0; }
-    .tech-list strong { color: var(--text); }
-
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
-    }
-    .mini-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      box-shadow: var(--shadow);
-    }
-    .mini-card h4 { font-size: 1.02rem; font-weight: 800; margin-bottom: 0.35rem; }
-    .mini-card p { font-size: 0.86rem; color: var(--muted); }
 
     footer {
       border-top: 2px solid var(--border);
       background: var(--surface);
-      padding: 1.75rem 1.25rem;
+      padding: 1.5rem 1.25rem;
       text-align: center;
       color: var(--muted);
       font-size: 0.84rem;
-      font-weight: 500;
     }
 
-    @media (max-width: 720px) {
-      .hero { grid-template-columns: 1fr; padding: 1.5rem; }
-      .hero-photo { width: 100%; max-width: 270px; height: 295px; margin: 0 auto; }
+    @media (max-width: 860px) {
+      .layout-grid { grid-template-columns: 1fr; }
+      .input-grid { grid-template-columns: 1fr; }
+      .solver-card { padding: 1.25rem; }
     }
   </style>
 </head>
@@ -318,162 +302,554 @@
 
   <header>
     <div class="nav-wrap">
-      <a href="#home" class="brand">
+      <a href="index.html" class="brand">
         <div class="monogram">MD</div>
         <div class="brand-text">
           <h1>Civil Engineering Problem Solver Hub</h1>
-          <p>Structured Subject Folders, Formula Sheets, Modules &amp; Interactive Problem Solvers</p>
+          <p>Mika Dalisay &bull; BSCE-3105 &bull; SR Code: 24-0400211</p>
         </div>
       </a>
-      <nav>
-        <a href="#home" class="active">Home</a>
-        <a href="#subjects">Subjects</a>
-        <a href="#formulas">Formula Sheets</a>
-        <a href="#modules">Modules</a>
-        <a href="#solvers">Interactive Problem Solvers</a>
-      </nav>
+      <a href="index.html" class="btn">&larr; Back to Hub</a>
     </div>
   </header>
 
   <main>
-    <section id="home" class="hero">
-      <div>
-        <span class="eyebrow">Civil Engineering Digital Workspace</span>
-        <h2>Interactive Engineering Problem Solvers</h2>
-        <p>
-          A centralized web directory featuring standalone HTML/JavaScript engineering calculators
-          built with SI units, dynamic SVG diagrams, and real-time step-by-step computations.
-        </p>
+    <section id="solver-p3" class="solver-card">
+      <span class="eyebrow">Problem P3 &bull; Hydraulics (CE 410) &bull; Energy Equation &amp; Siphons</span>
+      <h2>Problem P3: Volumetric Flow Rate in an Oil Siphon</h2>
 
-        <div class="student-meta">
-          <div class="meta-pill"><span>Student:</span> Mika Dalisay</div>
-          <div class="meta-pill"><span>SR Code:</span> 24-0400211</div>
-          <div class="meta-pill"><span>Section:</span> BSCE-3105</div>
-        </div>
-
-        <div class="social-links">
-          <a href="#solvers" class="btn btn-primary">Explore Solvers</a>
-          <a href="https://www.facebook.com/dalisaymika/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Facebook</a>
-          <a href="https://www.instagram.com/_yumbrella/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>
-        </div>
+      <div class="problem-statement">
+        A siphon of diameter <strong>d</strong> discharges oil with a specific gravity of <strong>e</strong> from an open reservoir at surface elevation <strong>a</strong> into open air at a discharge elevation <strong>c</strong>. The pipeline rises from the reservoir (point <strong>1</strong>) to a summit at elevation <strong>b</strong> (point <strong>2</strong>) before descending to the free discharge outlet (point <strong>3</strong>). Given that the head loss from the reservoir to the summit is <strong>f</strong> and the head loss from the summit to the discharge end is <strong>g</strong>, determine the volumetric flow rate through the siphon.
       </div>
 
-      <img src="profile.jpg" alt="Mika Dalisay" class="hero-photo" />
-    </section>
+      <div class="layout-grid">
+        <!-- Inputs Panel -->
+        <div class="panel">
+          <h3>
+            <span>Given Parameters (SI Units)</span>
+            <button type="button" class="btn btn-primary" onclick="resetP3()" style="padding:0.35rem 0.7rem; font-size:0.78rem;">Reset</button>
+          </h3>
 
-    <section id="solvers">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">ALL CREATED SOLVERS</span>
-          <h3>Interactive Problem Solvers</h3>
-          <p>Overall directory of every interactive problem solver created across all subjects.</p>
-        </div>
-        <div class="status-count">3 ASSIGNED &bull; 3 PUBLISHED</div>
-      </div>
-
-      <div class="filters">
-        <button class="filter-btn active" onclick="filterSolvers('all', this)">All Subjects</button>
-        <button class="filter-btn" onclick="filterSolvers('hydraulics', this)">Hydraulics (CE 410)</button>
-      </div>
-
-      <div class="grid" id="solver-grid">
-        <!-- Problem P1 -->
-        <article class="card" data-subject="hydraulics">
-          <div>
-            <div class="card-tags">
-              <span class="tag-id">P1 &bull; PUBLISHED</span>
-              <span class="tag-subject">HYDRAULICS &bull; CE 410</span>
+          <div class="input-grid">
+            <div class="input-group">
+              <label for="p3-a">Reservoir Elev. (a) <span class="unit-tag">m</span></label>
+              <input type="number" id="p3-a" value="10" step="any" oninput="solveP3()" />
             </div>
-            <h4>Problem P1: Overturning Stability of a Concrete Gravity Dam</h4>
-            <p>Standalone HTML/JS calculator with SI units, live steps, and SVG diagram.</p>
-            <ul class="tech-list">
-              <li><strong>File:</strong> 3105-overturning-dam-p1-dalisay.html</li>
-              <li><strong>DOM ID:</strong> solver-p1</li>
-              <li><strong>Function:</strong> solveP1()</li>
-            </ul>
-          </div>
-          <a href="3105-overturning-dam-p1-dalisay.html" class="btn btn-primary">Launch P1 Solver</a>
-        </article>
 
-        <!-- Problem P2 -->
-        <article class="card" data-subject="hydraulics">
-          <div>
-            <div class="card-tags">
-              <span class="tag-id">P2 &bull; PUBLISHED</span>
-              <span class="tag-subject">HYDRAULICS &bull; CE 410</span>
+            <div class="input-group">
+              <label for="p3-b">Summit Elev. (b) <span class="unit-tag">m</span></label>
+              <input type="number" id="p3-b" value="12" step="any" oninput="solveP3()" />
             </div>
-            <h4>Problem P2: Submerged Depth of a Floating Cubic Ice Block</h4>
-            <p>Standalone HTML/JS buoyancy calculator with SI units, live steps, and dynamic SVG diagram.</p>
-            <ul class="tech-list">
-              <li><strong>File:</strong> 3105-floating-ice-block-p2-dalisay.html</li>
-              <li><strong>DOM ID:</strong> solver-p2</li>
-              <li><strong>Function:</strong> solveP2()</li>
-            </ul>
-          </div>
-          <a href="3105-floating-ice-block-p2-dalisay.html" class="btn btn-primary">Launch P2 Solver</a>
-        </article>
 
-        <!-- Problem P3 -->
-        <article class="card" data-subject="hydraulics">
-          <div>
-            <div class="card-tags">
-              <span class="tag-id">P3 &bull; PUBLISHED</span>
-              <span class="tag-subject">HYDRAULICS &bull; CE 410</span>
+            <div class="input-group">
+              <label for="p3-c">Discharge Elev. (c) <span class="unit-tag">m</span></label>
+              <input type="number" id="p3-c" value="4" step="any" oninput="solveP3()" />
             </div>
-            <h4>Problem P3: Volumetric Flow Rate in an Oil Siphon</h4>
-            <p>Standalone HTML/JS Bernoulli energy solver with SI units, summit pressure check, live steps, and dynamic SVG diagram.</p>
-            <ul class="tech-list">
-              <li><strong>File:</strong> 3105-oil-siphon-p3-dalisay.html</li>
-              <li><strong>DOM ID:</strong> solver-p3</li>
-              <li><strong>Function:</strong> solveP3()</li>
-            </ul>
-          </div>
-          <a href="3105-oil-siphon-p3-dalisay.html" class="btn btn-primary">Launch P3 Solver</a>
-        </article>
-      </div>
-    </section>
 
-    <section id="subjects">
-      <div class="section-head">
-        <div>
-          <h3>Subjects &amp; Study Resources</h3>
-          <p>Structured folders for coursework references, formula sheets, and lecture modules.</p>
+            <div class="input-group">
+              <label for="p3-d">Pipe Diameter (d) <span class="unit-tag">m</span></label>
+              <input type="number" id="p3-d" value="0.15" step="any" min="0.001" oninput="solveP3()" />
+            </div>
+
+            <div class="input-group">
+              <label for="p3-e">Oil Specific Gravity (e) <span class="unit-tag">—</span></label>
+              <input type="number" id="p3-e" value="0.85" step="any" min="0.01" oninput="solveP3()" />
+            </div>
+
+            <div class="input-group">
+              <label for="p3-f">Head Loss 1&rarr;2 (f) <span class="unit-tag">m</span></label>
+              <input type="number" id="p3-f" value="1.5" step="any" min="0" oninput="solveP3()" />
+            </div>
+
+            <div class="input-group full">
+              <label for="p3-g">Head Loss 2&rarr;3 (g) <span class="unit-tag">m</span></label>
+              <input type="number" id="p3-g" value="2.5" step="any" min="0" oninput="solveP3()" />
+            </div>
+          </div>
+
+          <div id="p3-error" class="error-box"></div>
+          <div id="p3-warn" class="warn-box"></div>
+        </div>
+
+        <!-- SVG Diagram Panel -->
+        <div class="panel">
+          <h3><span>Schematic Diagram (Oil Siphon)</span><span class="unit-tag">g<sub>c</sub> = 9.81 m/s&sup2;</span></h3>
+          <div class="svg-wrap">
+            <svg id="p3-svg" viewBox="0 0 600 335" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Oil siphon schematic showing reservoir, summit, and free discharge">
+              <defs>
+                <linearGradient id="p3-oil-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fde68a" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.88" />
+                </linearGradient>
+                <marker id="p3-dim-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                </marker>
+                <marker id="p3-ptr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                </marker>
+                <pattern id="p3-hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.3" />
+                </pattern>
+              </defs>
+
+              <!-- Background panel -->
+              <rect x="8" y="8" width="584" height="319" rx="6" fill="#fcfcfd" stroke="#e2e8f0" stroke-width="1" />
+
+              <!-- Subtle engineering grid -->
+              <g stroke="#f1f5f9" stroke-width="1">
+                <line x1="8" y1="68" x2="592" y2="68" />
+                <line x1="8" y1="128" x2="592" y2="128" />
+                <line x1="8" y1="188" x2="592" y2="188" />
+                <line x1="8" y1="248" x2="592" y2="248" />
+              </g>
+
+              <!-- Datum Ground & Hatching -->
+              <rect x="18" y="288" width="562" height="11" fill="url(#p3-hatch)" />
+              <line x1="18" y1="288" x2="580" y2="288" stroke="#334155" stroke-width="2" />
+              <text x="295" y="315" font-size="11" font-weight="800" fill="#334155" text-anchor="middle">Datum (Elev. = 0 m)</text>
+
+              <!-- Horizontal Reference Extension Lines -->
+              <line id="p3-ref-b" x1="22" y1="76" x2="325" y2="76" stroke="#64748b" stroke-width="1" stroke-dasharray="5,3" />
+              <line id="p3-ref-a" x1="60" y1="112" x2="140" y2="112" stroke="#64748b" stroke-width="1" stroke-dasharray="5,3" />
+              <line id="p3-ref-c" x1="98" y1="218" x2="486" y2="218" stroke="#64748b" stroke-width="1" stroke-dasharray="5,3" />
+
+              <!-- Left Elevation Dimension Arrows (Rotated CAD-style labels prevent overlap) -->
+              <line id="p3-dim-b" x1="30" y1="79" x2="30" y2="285" stroke="#475569" stroke-width="1.3" marker-start="url(#p3-dim-arr)" marker-end="url(#p3-dim-arr)" />
+              <g id="p3-lbl-b-grp" transform="translate(23, 182) rotate(-90)">
+                <rect x="-40" y="-8" width="80" height="14" rx="3" fill="#fcfcfd" opacity="0.92" />
+                <text id="p3-svg-b" x="0" y="3" font-size="10" font-weight="800" fill="#1e293b" text-anchor="middle">Elev. b = 12 m</text>
+              </g>
+
+              <line id="p3-dim-a" x1="68" y1="115" x2="68" y2="285" stroke="#475569" stroke-width="1.3" marker-start="url(#p3-dim-arr)" marker-end="url(#p3-dim-arr)" />
+              <g id="p3-lbl-a-grp" transform="translate(61, 200) rotate(-90)">
+                <rect x="-40" y="-8" width="80" height="14" rx="3" fill="#fcfcfd" opacity="0.92" />
+                <text id="p3-svg-a" x="0" y="3" font-size="10" font-weight="800" fill="#1e293b" text-anchor="middle">Elev. a = 10 m</text>
+              </g>
+
+              <line id="p3-dim-c" x1="106" y1="221" x2="106" y2="285" stroke="#475569" stroke-width="1.3" marker-start="url(#p3-dim-arr)" marker-end="url(#p3-dim-arr)" />
+              <g id="p3-lbl-c-grp" transform="translate(99, 254) rotate(-90)">
+                <rect x="-32" y="-8" width="64" height="14" rx="3" fill="#fcfcfd" opacity="0.92" />
+                <text id="p3-svg-c" x="0" y="3" font-size="9.5" font-weight="800" fill="#1e293b" text-anchor="middle">c = 4 m</text>
+              </g>
+
+              <!-- Open Reservoir Body & Walls -->
+              <rect id="p3-res-oil" x="140" y="112" width="110" height="75" fill="url(#p3-oil-grad)" />
+              <line id="p3-res-surf" x1="140" y1="112" x2="250" y2="112" stroke="#b45309" stroke-width="2" />
+              <polyline id="p3-res-wall" points="140,98 140,187 250,187 250,98" fill="none" stroke="#475569" stroke-width="3.2" stroke-linejoin="round" />
+
+              <!-- Reservoir Oil Label -->
+              <text id="p3-svg-oil-lbl" x="180" y="148" font-size="11" font-weight="800" fill="#1c1917" text-anchor="middle">Oil</text>
+              <text id="p3-svg-e" x="180" y="163" font-size="10" font-weight="700" fill="#451a03" text-anchor="middle">SG = 0.85</text>
+
+              <!-- Free Surface Symbol (Point 1) -->
+              <g id="p3-ws-grp">
+                <polygon id="p3-ws-tri" points="162,112 169,102 155,102" fill="none" stroke="#92400e" stroke-width="1.5" />
+                <line id="p3-ws-r1" x1="156" y1="116" x2="168" y2="116" stroke="#92400e" stroke-width="1.3" />
+                <line id="p3-ws-r2" x1="159" y1="119" x2="165" y2="119" stroke="#92400e" stroke-width="1" />
+              </g>
+
+              <!-- Discharge Falling Oil Jet (below pipe outlet at Point 3) -->
+              <path id="p3-jet" d="M 484 212 Q 520 212, 524 288 L 511 288 Q 508 224, 484 224 Z" fill="url(#p3-oil-grad)" stroke="#b45309" stroke-width="1" />
+              <g id="p3-splash" stroke="#d97706" stroke-width="1.3" fill="none">
+                <path d="M 505 288 Q 500 280, 495 284" />
+                <path d="M 529 288 Q 535 279, 540 284" />
+              </g>
+
+              <!-- Siphon Pipe (Outer Wall + Inner Oil Core) -->
+              <path id="p3-pipe-outer" d="M 222 160 C 224 88, 256 76, 325 76 C 384 76, 408 218, 486 218" fill="none" stroke="#475569" stroke-width="15" stroke-linecap="butt" />
+              <path id="p3-pipe-inner" d="M 222 160 C 224 88, 256 76, 325 76 C 384 76, 408 218, 486 218" fill="none" stroke="#fcd34d" stroke-width="9.5" stroke-linecap="butt" />
+
+              <!-- Pipe Intake Highlight inside Oil -->
+              <line id="p3-intake-cap" x1="214" y1="160" x2="230" y2="160" stroke="#475569" stroke-width="2" />
+
+              <!-- Flow Direction Arrowheads along Pipe -->
+              <polygon id="p3-flow-1" points="0,-3.5 7,0 0,3.5" fill="#78350f" transform="translate(244,101) rotate(-52)" />
+              <polygon id="p3-flow-2" points="0,-3.5 7,0 0,3.5" fill="#78350f" transform="translate(321,76)" />
+              <polygon id="p3-flow-3" points="0,-3.5 7,0 0,3.5" fill="#78350f" transform="translate(402,150) rotate(60)" />
+              <polygon id="p3-flow-4" points="0,-3.5 7,0 0,3.5" fill="#78350f" transform="translate(465,218)" />
+
+              <!-- Point 1 Callout (Reservoir Surface) -->
+              <g id="p3-pt1-grp">
+                <circle cx="152" cy="70" r="9.5" fill="#fef08a" stroke="#854d0e" stroke-width="1.5" />
+                <text x="152" y="74" font-size="10.5" font-weight="900" fill="#1c1917" text-anchor="middle">1</text>
+                <text x="167" y="73" font-size="10" font-weight="800" fill="#1e293b">Reservoir Surface</text>
+              </g>
+
+              <!-- Point 2 Callout (Summit) -->
+              <g id="p3-pt2-grp">
+                <circle cx="294" cy="40" r="9.5" fill="#fef08a" stroke="#854d0e" stroke-width="1.5" />
+                <text x="294" y="44" font-size="10.5" font-weight="900" fill="#1c1917" text-anchor="middle">2</text>
+                <text x="309" y="38" font-size="10.5" font-weight="800" fill="#1e293b">Summit</text>
+                <text id="p3-svg-p2" x="309" y="51" font-size="9.5" font-weight="700" fill="#854d0e">P₂ = -45.9 kPa</text>
+              </g>
+
+              <!-- Point 3 Callout (Discharge) -->
+              <g id="p3-pt3-grp">
+                <circle cx="508" cy="182" r="9.5" fill="#fef08a" stroke="#854d0e" stroke-width="1.5" />
+                <text x="508" y="186" font-size="10.5" font-weight="900" fill="#1c1917" text-anchor="middle">3</text>
+                <text x="522" y="185" font-size="10.5" font-weight="800" fill="#1e293b">Discharge</text>
+                <text id="p3-svg-q" x="526" y="199" font-size="9.5" font-weight="800" fill="#854d0e" text-anchor="middle">Q = 0.111 m³/s</text>
+              </g>
+
+              <!-- Diameter Callout -->
+              <line id="p3-ptr-d" x1="436" y1="98" x2="394" y2="118" stroke="#334155" stroke-width="1.2" marker-end="url(#p3-ptr-arr)" />
+              <text id="p3-svg-d" x="441" y="95" font-size="10.5" font-weight="800" fill="#1e293b">D = 0.150 m</text>
+              <text id="p3-svg-d-mm" x="441" y="108" font-size="9" font-weight="600" fill="#64748b">(150 mm)</text>
+
+              <!-- Head Loss f (1 -> 2) Callout -->
+              <line id="p3-ptr-f" x1="286" y1="136" x2="251" y2="122" stroke="#334155" stroke-width="1.2" marker-end="url(#p3-ptr-arr)" />
+              <text x="291" y="135" font-size="9.8" font-weight="800" fill="#1e293b" id="p3-svg-f-lbl">hL(1→2) = f</text>
+              <text x="291" y="148" font-size="9.8" font-weight="700" fill="#854d0e" id="p3-svg-f">1.50 m</text>
+
+              <!-- Head Loss g (2 -> 3) Callout -->
+              <line id="p3-ptr-g" x1="452" y1="146" x2="416" y2="164" stroke="#334155" stroke-width="1.2" marker-end="url(#p3-ptr-arr)" />
+              <text x="457" y="144" font-size="9.8" font-weight="800" fill="#1e293b" id="p3-svg-g-lbl">hL(2→3) = g</text>
+              <text x="457" y="157" font-size="9.8" font-weight="700" fill="#854d0e" id="p3-svg-g">2.50 m</text>
+            </svg>
+          </div>
         </div>
       </div>
-      <div class="mini-grid">
-        <div class="mini-card" id="formulas">
-          <h4>Formula Sheets</h4>
-          <p>Compiled SI equations, constants, and quick-reference engineering relationships.</p>
+
+      <!-- Final Outputs -->
+      <div class="results-grid">
+        <div class="result-box primary-result">
+          <div class="result-label">Volumetric Flow Rate <span class="keep-case">(Q)</span></div>
+          <div class="result-value" id="p3-out-Q">—</div>
+          <div class="result-sub" id="p3-out-Q-Ls">—</div>
         </div>
-        <div class="mini-card" id="modules">
-          <h4>Lecture Modules</h4>
-          <p>Organized course handouts, problem sets, and exam review materials.</p>
+        <div class="result-box">
+          <div class="result-label">Pipe Flow Velocity <span class="keep-case">(V = V<sub>3</sub>)</span></div>
+          <div class="result-value" id="p3-out-V">—</div>
+          <div class="result-sub" id="p3-out-A">—</div>
         </div>
-        <div class="mini-card">
-          <h4>Subject Folders</h4>
-          <p>Structured folders for Civil Engineering subjects and special project deliverables.</p>
+        <div class="result-box">
+          <div class="result-label">Total Head Loss <span class="keep-case">(h<sub>L</sub> = f + g)</span></div>
+          <div class="result-value" id="p3-out-hL">—</div>
+          <div class="result-sub" id="p3-out-hv">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Summit Pressure <span class="keep-case">(P<sub>2</sub>, Point 2)</span></div>
+          <div class="result-value" id="p3-out-P2">—</div>
+          <div class="result-sub" id="p3-out-P2-abs">—</div>
+        </div>
+      </div>
+
+      <!-- Live Intermediate Steps -->
+      <div class="steps-panel">
+        <h3>Step-by-Step Solution</h3>
+        <div class="step-item">
+          <div class="step-title">Step 1: Oil Properties (&rho;<sub>oil</sub>, &gamma;<sub>oil</sub>) &amp; Cross-Sectional Area (A)</div>
+          <div class="step-math" id="p3-step-1">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 2: Energy Equation from Reservoir (1) to Free Discharge (3)</div>
+          <div class="step-math" id="p3-step-2">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 3: Solve for Total Head Loss (h<sub>L</sub>), Velocity Head &amp; Velocity (V<sub>3</sub>)</div>
+          <div class="step-math" id="p3-step-3">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 4: Volumetric Flow Rate (Q) &amp; Mass Flow Rate (&#7745;)</div>
+          <div class="step-math" id="p3-step-4">—</div>
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 5: Summit Pressure Check at Point 2 (Energy Equation: 1 &rarr; 2)</div>
+          <div class="step-math" id="p3-step-5">—</div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    &copy; 2026 Mika Dalisay (BSCE-3105 &bull; SR Code: 24-0400211) &bull; Batangas State University — The National Engineering University. For educational use.
+    &copy; 2026 Mika Dalisay (BSCE-3105 &bull; SR Code: 24-0400211) &bull; Problem P3 Standalone Interactive Solver
   </footer>
 
   <script>
-    function filterSolvers(category, clickedBtn) {
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      clickedBtn.classList.add('active');
-
-      document.querySelectorAll('#solver-grid .card').forEach(card => {
-        if (category === 'all' || card.dataset.subject === category) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
+    function fmt(val, dec = 3) {
+      return Number(val).toLocaleString('en-US', {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
       });
     }
+
+    function resetP3() {
+      document.getElementById('p3-a').value = 10;
+      document.getElementById('p3-b').value = 12;
+      document.getElementById('p3-c').value = 4;
+      document.getElementById('p3-d').value = 0.15;
+      document.getElementById('p3-e').value = 0.85;
+      document.getElementById('p3-f').value = 1.5;
+      document.getElementById('p3-g').value = 2.5;
+      solveP3();
+    }
+
+    function updateSvgP3(a, b, c, d, e, f, g, Q_m3s, P2_kPa) {
+      const yDatum = 288;
+      let yB, yA, yC;
+
+      if (b >= a) {
+        const refMax = Math.max(b, 0.01);
+        const refMin = Math.min(0, c);
+        const span = Math.max(refMax - refMin, 0.01);
+        const pxSpan = 212;
+
+        yB = yDatum - ((b - refMin) / span) * pxSpan;
+        yA = yDatum - ((a - refMin) / span) * pxSpan;
+        yC = yDatum - ((c - refMin) / span) * pxSpan;
+
+        // Enforce readable vertical spacing while keeping everything inside viewBox
+        if (yA - yB < 32) yA = yB + 32;
+        if (yC - yA < 52) yC = yA + 52;
+        if (yC > 246) {
+          yC = 246;
+          if (yA > yC - 52) yA = yC - 52;
+          if (yB > yA - 32) yB = yA - 32;
+        }
+        if (yB < 68) yB = 68;
+      } else {
+        // Non-rising downhill pipeline visualization
+        yA = 96;
+        yB = Math.min(182, Math.max(yA + 28, 126));
+        yC = Math.min(244, Math.max(yB + 50, 212));
+      }
+
+      // Reservoir vertical bounds
+      const yResTop = Math.max(66, yA - 12);
+      const yResBot = Math.min(278, Math.max(yA + 42, Math.min(yC - 18, yA + 76)));
+      const oilH = Math.max(12, yResBot - yA);
+
+      // Update reference dashed lines
+      document.getElementById('p3-ref-b').setAttribute('y1', yB.toFixed(1));
+      document.getElementById('p3-ref-b').setAttribute('y2', yB.toFixed(1));
+      document.getElementById('p3-ref-a').setAttribute('y1', yA.toFixed(1));
+      document.getElementById('p3-ref-a').setAttribute('y2', yA.toFixed(1));
+      document.getElementById('p3-ref-c').setAttribute('y1', yC.toFixed(1));
+      document.getElementById('p3-ref-c').setAttribute('y2', yC.toFixed(1));
+
+      // Update left elevation arrows & rotated labels
+      const setElev = (lineId, grpId, txtId, xLine, xTxt, yTop, label) => {
+        document.getElementById(lineId).setAttribute('y1', (yTop + 3).toFixed(1));
+        document.getElementById(lineId).setAttribute('y2', (yDatum - 3).toFixed(1));
+        const midY = (yTop + yDatum) / 2;
+        document.getElementById(grpId).setAttribute('transform', `translate(${xTxt}, ${midY.toFixed(1)}) rotate(-90)`);
+        document.getElementById(txtId).textContent = label;
+      };
+      setElev('p3-dim-b', 'p3-lbl-b-grp', 'p3-svg-b', 30, 23, yB, `Elev. b = ${fmt(b, 1)} m`);
+      setElev('p3-dim-a', 'p3-lbl-a-grp', 'p3-svg-a', 68, 61, yA, `Elev. a = ${fmt(a, 1)} m`);
+      setElev('p3-dim-c', 'p3-lbl-c-grp', 'p3-svg-c', 106, 99, yC, `c = ${fmt(c, 1)} m`);
+
+      // Update reservoir graphics
+      document.getElementById('p3-res-oil').setAttribute('y', yA.toFixed(1));
+      document.getElementById('p3-res-oil').setAttribute('height', oilH.toFixed(1));
+      document.getElementById('p3-res-surf').setAttribute('y1', yA.toFixed(1));
+      document.getElementById('p3-res-surf').setAttribute('y2', yA.toFixed(1));
+      document.getElementById('p3-res-wall').setAttribute(
+        'points',
+        `140,${yResTop.toFixed(1)} 140,${yResBot.toFixed(1)} 250,${yResBot.toFixed(1)} 250,${yResTop.toFixed(1)}`
+      );
+
+      // Update Oil label inside reservoir
+      const oilMidY = yA + oilH / 2;
+      document.getElementById('p3-svg-oil-lbl').setAttribute('y', (oilMidY - 3).toFixed(1));
+      document.getElementById('p3-svg-e').setAttribute('y', (oilMidY + 12).toFixed(1));
+      document.getElementById('p3-svg-e').textContent = `SG = ${e}`;
+
+      // Free surface triangle symbol
+      document.getElementById('p3-ws-tri').setAttribute(
+        'points',
+        `162,${yA.toFixed(1)} 169,${(yA - 10).toFixed(1)} 155,${(yA - 10).toFixed(1)}`
+      );
+      document.getElementById('p3-ws-r1').setAttribute('y1', (yA + 4).toFixed(1));
+      document.getElementById('p3-ws-r1').setAttribute('y2', (yA + 4).toFixed(1));
+      document.getElementById('p3-ws-r2').setAttribute('y1', (yA + 7).toFixed(1));
+      document.getElementById('p3-ws-r2').setAttribute('y2', (yA + 7).toFixed(1));
+
+      // Pipe visual thickness scaled gently with diameter d
+      const outerW = Math.min(18, Math.max(9, 8 + d * 36));
+      const innerW = outerW - 5;
+      const halfOut = outerW / 2;
+      const halfIn = innerW / 2;
+
+      const yIn = yA + Math.min(48, oilH * 0.65);
+      const cp1y = b >= a ? yB : yA - 2;
+      const pipeD = `M 222 ${yIn.toFixed(1)} C 224 ${cp1y.toFixed(1)}, 256 ${yB.toFixed(1)}, 325 ${yB.toFixed(1)} C 384 ${yB.toFixed(1)}, 408 ${yC.toFixed(1)}, 486 ${yC.toFixed(1)}`;
+      ['p3-pipe-outer', 'p3-pipe-inner'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        el.setAttribute('d', pipeD);
+        el.setAttribute('stroke-width', (i === 0 ? outerW : innerW).toFixed(1));
+      });
+      document.getElementById('p3-intake-cap').setAttribute('x1', (222 - halfOut).toFixed(1));
+      document.getElementById('p3-intake-cap').setAttribute('x2', (222 + halfOut).toFixed(1));
+      document.getElementById('p3-intake-cap').setAttribute('y1', yIn.toFixed(1));
+      document.getElementById('p3-intake-cap').setAttribute('y2', yIn.toFixed(1));
+
+      // Falling oil jet stream at Point 3
+      const jetTop = yC - halfIn;
+      const jetBot = yC + halfIn;
+      document.getElementById('p3-jet').setAttribute(
+        'd',
+        `M 484 ${jetTop.toFixed(1)} Q 520 ${jetTop.toFixed(1)}, 524 288 L 511 288 Q 508 ${jetBot.toFixed(1)}, 484 ${jetBot.toFixed(1)} Z`
+      );
+
+      // Update Point 1, 2, 3 callout positions
+      document.getElementById('p3-pt1-grp').setAttribute('transform', `translate(0, ${(yA - 112).toFixed(1)})`);
+      document.getElementById('p3-pt2-grp').setAttribute('transform', `translate(0, ${(yB - 76).toFixed(1)})`);
+      document.getElementById('p3-pt3-grp').setAttribute('transform', `translate(0, ${(yC - 218).toFixed(1)})`);
+
+      // Update Flow Arrowheads along curve
+      const yMidPipe = (yB + yC) / 2;
+      document.getElementById('p3-flow-1').setAttribute('transform', `translate(238, ${((yIn + yB) / 2 - 4).toFixed(1)}) rotate(${b >= a ? -55 : 22})`);
+      document.getElementById('p3-flow-2').setAttribute('transform', `translate(321, ${yB.toFixed(1)})`);
+      document.getElementById('p3-flow-3').setAttribute('transform', `translate(402, ${yMidPipe.toFixed(1)}) rotate(${Math.round(Math.atan2(yC - yB, 96) * 180 / Math.PI)})`);
+      document.getElementById('p3-flow-4').setAttribute('transform', `translate(464, ${yC.toFixed(1)})`);
+
+      // Update dynamic pointer positions for D, f, and g
+      const yF = Math.min(205, Math.max(yB + 46, yA + 18));
+      document.getElementById('p3-ptr-f').setAttribute('y1', (yF + 2).toFixed(1));
+      document.getElementById('p3-ptr-f').setAttribute('y2', (yF - 10).toFixed(1));
+      document.getElementById('p3-svg-f-lbl').setAttribute('y', yF.toFixed(1));
+      document.getElementById('p3-svg-f').setAttribute('y', (yF + 13).toFixed(1));
+
+      const yD = Math.max(82, yB + 22);
+      document.getElementById('p3-ptr-d').setAttribute('y1', yD.toFixed(1));
+      document.getElementById('p3-ptr-d').setAttribute('y2', (yD + 20).toFixed(1));
+      document.getElementById('p3-svg-d').setAttribute('y', (yD - 3).toFixed(1));
+      document.getElementById('p3-svg-d-mm').setAttribute('y', (yD + 10).toFixed(1));
+
+      const yG = Math.max(yD + 44, yMidPipe - 4);
+      document.getElementById('p3-ptr-g').setAttribute('y1', yG.toFixed(1));
+      document.getElementById('p3-ptr-g').setAttribute('y2', (yG + 16).toFixed(1));
+      document.getElementById('p3-svg-g-lbl').setAttribute('y', (yG - 2).toFixed(1));
+      document.getElementById('p3-svg-g').setAttribute('y', (yG + 11).toFixed(1));
+
+      // Update callout text values
+      document.getElementById('p3-svg-d').textContent = `D = ${fmt(d, 3)} m`;
+      document.getElementById('p3-svg-d-mm').textContent = `(${fmt(d * 1000, 0)} mm)`;
+      document.getElementById('p3-svg-f').textContent = `${fmt(f, 2)} m`;
+      document.getElementById('p3-svg-g').textContent = `${fmt(g, 2)} m`;
+      document.getElementById('p3-svg-p2').textContent = `P₂ = ${fmt(P2_kPa, 1)} kPa`;
+      document.getElementById('p3-svg-q').textContent = `Q = ${fmt(Q_m3s, 4)} m³/s`;
+    }
+
+    function solveP3() {
+      const a = parseFloat(document.getElementById('p3-a').value);
+      const b = parseFloat(document.getElementById('p3-b').value);
+      const c = parseFloat(document.getElementById('p3-c').value);
+      const d = parseFloat(document.getElementById('p3-d').value);
+      const e = parseFloat(document.getElementById('p3-e').value);
+      const f = parseFloat(document.getElementById('p3-f').value);
+      const g = parseFloat(document.getElementById('p3-g').value);
+
+      const GRAV = 9.81;        // m/s^2 (named GRAV to avoid conflict with head loss g)
+      const PATM = 101.325;     // kPa (standard atmospheric pressure)
+
+      const errBox = document.getElementById('p3-error');
+      const warnBox = document.getElementById('p3-warn');
+      const outIds = [
+        'p3-out-Q', 'p3-out-Q-Ls', 'p3-out-V', 'p3-out-A',
+        'p3-out-hL', 'p3-out-hv', 'p3-out-P2', 'p3-out-P2-abs',
+        'p3-step-1', 'p3-step-2', 'p3-step-3', 'p3-step-4', 'p3-step-5'
+      ];
+
+      warnBox.style.display = 'none';
+
+      if ([a, b, c, d, e, f, g].some(v => isNaN(v))) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Invalid input: Please enter valid numerical values for all fields.';
+        outIds.forEach(id => document.getElementById(id).textContent = '—');
+        return;
+      }
+
+      if (d <= 0 || e <= 0 || f < 0 || g < 0) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Invalid values: Pipe diameter (d) and oil SG (e) must be > 0; head losses (f, g) must be ≥ 0.';
+        outIds.forEach(id => document.getElementById(id).textContent = '—');
+        return;
+      }
+
+      if (a <= c) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Invalid elevation: Reservoir surface elevation (a) must be greater than discharge elevation (c) for gravity-driven siphon flow.';
+        outIds.forEach(id => document.getElementById(id).textContent = '—');
+        return;
+      }
+
+      const dz = a - c;
+      const hL = f + g;
+      const hv = dz - hL;
+
+      if (hv <= 0) {
+        errBox.style.display = 'block';
+        errBox.textContent = `No flow possible: Total head loss (f + g = ${fmt(hL, 3)} m) equals or exceeds available elevation drop (a − c = ${fmt(dz, 3)} m).`;
+        outIds.forEach(id => document.getElementById(id).textContent = '—');
+        return;
+      }
+
+      errBox.style.display = 'none';
+
+      // Oil properties & pipe area (SI Units)
+      const rhoOil = e * 1000;                      // kg/m^3
+      const gammaOil = e * GRAV;                    // kN/m^3
+      const A = (Math.PI * d * d) / 4;              // m^2
+
+      // Bernoulli Equation (1 -> 3): a = c + V^2/(2*9.81) + (f + g)
+      const V = Math.sqrt(2 * GRAV * hv);           // m/s
+      const Q = A * V;                              // m^3/s
+      const Q_Ls = Q * 1000;                        // L/s
+      const mDot = rhoOil * Q;                      // kg/s
+
+      // Summit Pressure Check (1 -> 2, uniform diameter so V2 = V)
+      const hp2 = a - b - f - hv;                   // m of oil (gage)
+      const P2_kPa = gammaOil * hp2;                // kPa (gage)
+      const P2_abs = PATM + P2_kPa;                 // kPa (absolute)
+
+      // Engineering advisories (non-blocking)
+      const warnings = [];
+      if (b < a) {
+        warnings.push(`Note: Summit elevation b (${fmt(b, 2)} m) is below reservoir surface a (${fmt(a, 2)} m), so the pipeline behaves as a downhill gravity line rather than a rising siphon.`);
+      }
+      if (P2_abs <= 0) {
+        warnings.push(`Cavitation Warning: Theoretical summit pressure (${fmt(P2_kPa, 2)} kPa gage / ${fmt(P2_abs, 2)} kPa abs) drops below absolute vacuum. In practice, vapor lock would break the siphon.`);
+      } else if (P2_abs < 15) {
+        warnings.push(`Low-Pressure Advisory: Summit absolute pressure (${fmt(P2_abs, 2)} kPa abs) is close to vacuum; check oil vapor pressure to prevent cavitation.`);
+      }
+      if (warnings.length > 0) {
+        warnBox.style.display = 'block';
+        warnBox.textContent = warnings.join(' ');
+      }
+
+      // Update Final Outputs
+      document.getElementById('p3-out-Q').textContent = `${fmt(Q, 4)} m³/s`;
+      document.getElementById('p3-out-Q-Ls').textContent = `${fmt(Q_Ls, 2)} L/s (${fmt(mDot, 2)} kg/s mass flow)`;
+      document.getElementById('p3-out-V').textContent = `${fmt(V, 3)} m/s`;
+      document.getElementById('p3-out-A').textContent = `Pipe Area A = ${fmt(A, 5)} m² (D = ${fmt(d * 1000, 0)} mm)`;
+      document.getElementById('p3-out-hL').textContent = `${fmt(hL, 3)} m`;
+      document.getElementById('p3-out-hv').textContent = `Δz = ${fmt(dz, 2)} m, Net velocity head = ${fmt(hv, 3)} m`;
+      document.getElementById('p3-out-P2').textContent = `${fmt(P2_kPa, 2)} kPa`;
+      document.getElementById('p3-out-P2-abs').textContent = `${fmt(P2_abs, 2)} kPa abs (${fmt(hp2, 3)} m of oil)`;
+
+      // Update Dynamic SVG Diagram
+      updateSvgP3(a, b, c, d, e, f, g, Q, P2_kPa);
+
+      // Update Step-by-Step Solution
+      document.getElementById('p3-step-1').textContent =
+        `ρ_oil = e × 1000 = ${e} × 1000 = ${fmt(rhoOil, 1)} kg/m³  |  γ_oil = e × 9.81 = ${fmt(gammaOil, 4)} kN/m³  |  A = (π/4)d² = (π/4)(${d})² = ${fmt(A, 6)} m²`;
+
+      document.getElementById('p3-step-2').textContent =
+        `P₁/γ + V₁²/2g_c + z₁ = P₃/γ + V₃²/2g_c + z₃ + h_L(1→3)  ⇒  0 + 0 + a = 0 + V₃²/2g_c + c + (f + g)`;
+
+      document.getElementById('p3-step-3').textContent =
+        `h_L = f + g = ${f} + ${g} = ${fmt(hL, 3)} m  |  V₃²/2g_c = a − c − h_L = ${a} − ${c} − ${fmt(hL, 3)} = ${fmt(hv, 3)} m  |  V₃ = √(2 × 9.81 × ${fmt(hv, 3)}) = ${fmt(V, 4)} m/s`;
+
+      document.getElementById('p3-step-4').textContent =
+        `Q = A × V₃ = ${fmt(A, 6)} m² × ${fmt(V, 4)} m/s = ${fmt(Q, 5)} m³/s = ${fmt(Q_Ls, 2)} L/s  |  ṁ = ρ_oil × Q = ${fmt(rhoOil, 1)} × ${fmt(Q, 5)} = ${fmt(mDot, 2)} kg/s`;
+
+      document.getElementById('p3-step-5').textContent =
+        `P₂/γ_oil = a − b − f − V²/2g_c = ${a} − ${b} − ${f} − ${fmt(hv, 3)} = ${fmt(hp2, 3)} m of oil  |  P₂ = ${fmt(gammaOil, 4)} × ${fmt(hp2, 3)} = ${fmt(P2_kPa, 2)} kPa (gage) = ${fmt(P2_abs, 2)} kPa (abs)`;
+    }
+
+    solveP3();
   </script>
 </body>
 </html>
