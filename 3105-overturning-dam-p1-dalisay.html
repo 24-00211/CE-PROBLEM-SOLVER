@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Problem P1: Overturning Stability of a Concrete Gravity Dam</title>
+  <title>Problem P4: Overturning Stability of a Concrete Gravity Dam</title>
   <style>
     :root {
       --bg: #fefce8;
@@ -295,9 +295,9 @@
   </header>
 
   <main>
-    <section id="solver-p1" class="solver-card">
-      <span class="eyebrow">Problem P1 &bull; Hydraulics (CE 410)</span>
-      <h2>Problem P1: Overturning Stability of a Concrete Gravity Dam</h2>
+    <section id="solver-p4" class="solver-card">
+      <span class="eyebrow">Problem P4 &bull; Hydraulics (CE 410)</span>
+      <h2>Problem P4: Overturning Stability of a Concrete Gravity Dam</h2>
 
       <div class="problem-statement">
         Given the triangular concrete gravity dam cross-section shown in the figure with a concrete density of <strong>c</strong> and considering a unit width of one meter, determine the minimum base length <strong>b</strong> required to prevent the structure from overturning about its downstream toe due to hydrostatic water pressure acting over a depth of <strong>a</strong> on its vertical upstream face.
@@ -308,32 +308,32 @@
         <div class="panel">
           <h3>
             <span>Given Parameters (SI Units)</span>
-            <button type="button" class="btn btn-primary" onclick="resetP1()" style="padding:0.35rem 0.7rem; font-size:0.78rem;">Reset</button>
+            <button type="button" class="btn btn-primary" onclick="resetP4()" style="padding:0.35rem 0.7rem; font-size:0.78rem;">Reset</button>
           </h3>
 
           <div class="input-group">
-            <label for="p1-a">Water Depth / Dam Height (a) <span class="unit-tag">m</span></label>
-            <input type="number" id="p1-a" value="10" step="any" min="0.01" oninput="solveP1()" />
+            <label for="p4-a">Water Depth / Dam Height (a) <span class="unit-tag">m</span></label>
+            <input type="number" id="p4-a" value="10" step="any" min="0.01" oninput="solveP4()" />
           </div>
 
           <div class="input-group">
-            <label for="p1-c">Concrete Density (c) <span class="unit-tag">kg/m&sup3;</span></label>
-            <input type="number" id="p1-c" value="2400" step="any" min="1" oninput="solveP1()" />
+            <label for="p4-c">Concrete Density (c) <span class="unit-tag">kg/m&sup3;</span></label>
+            <input type="number" id="p4-c" value="2400" step="any" min="1" oninput="solveP4()" />
           </div>
 
           <div class="input-group">
-            <label for="p1-rho">Water Density (&rho;<sub>w</sub>) <span class="unit-tag">kg/m&sup3;</span></label>
-            <input type="number" id="p1-rho" value="1000" step="any" min="1" oninput="solveP1()" />
+            <label for="p4-rho">Water Density (&rho;<sub>w</sub>) <span class="unit-tag">kg/m&sup3;</span></label>
+            <input type="number" id="p4-rho" value="1000" step="any" min="1" oninput="solveP4()" />
           </div>
 
-          <div id="p1-error" class="error-box"></div>
+          <div id="p4-error" class="error-box"></div>
         </div>
 
         <!-- SVG Diagram Panel (Unclipped ViewBox) -->
         <div class="panel">
-          <h3><span>Schematic Diagram (Unit Width = 1 m)</span><span class="unit-tag">g = 9.81 m/s&sup2;</span></h3>
+          <h3><span>Schematic Diagram (Unit Width = 1 m)</span> <span class="unit-tag">g = 9.81 m/s&sup2;</span></h3>
           <div class="svg-wrap">
-            <svg id="p1-svg" viewBox="0 0 520 290" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Triangular concrete gravity dam overturning stability diagram">
+            <svg id="p4-svg" viewBox="0 0 520 290" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Triangular concrete gravity dam overturning stability diagram">
               <defs>
                 <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#57534e" />
@@ -365,22 +365,22 @@
 
               <!-- Hydrostatic Force F_H (acting at a/3 from base) -->
               <line x1="150" y1="165" x2="224" y2="165" stroke="#dc2626" stroke-width="3" marker-end="url(#arrow-red)" />
-              <text x="144" y="169" font-size="12" font-weight="800" fill="#dc2626" text-anchor="end" id="p1-svg-fh">FH</text>
+              <text x="144" y="169" font-size="12" font-weight="800" fill="#dc2626" text-anchor="end" id="p4-svg-fh">FH</text>
               <text x="188" y="182" font-size="10" font-weight="700" fill="#57534e" text-anchor="middle">a/3</text>
 
               <!-- Dam Weight W (acting at b/3 from vertical face, 2b/3 from toe) -->
               <line x1="285" y1="125" x2="285" y2="178" stroke="#15803d" stroke-width="3" marker-end="url(#arrow-green)" />
-              <text x="294" y="142" font-size="12" font-weight="800" fill="#15803d" id="p1-svg-w">W</text>
+              <text x="294" y="142" font-size="12" font-weight="800" fill="#15803d" id="p4-svg-w">W</text>
 
               <!-- Dimension: Depth a -->
               <line x1="65" y1="58" x2="65" y2="217" stroke="#57534e" stroke-width="1.4" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />
-              <text x="73" y="140" font-size="12" font-weight="800" fill="#1c1917" id="p1-svg-a">a = 10 m</text>
+              <text x="73" y="140" font-size="12" font-weight="800" fill="#1c1917" id="p4-svg-a">a = 10 m</text>
 
               <!-- Dimension: Base Length b -->
               <line x1="230" y1="220" x2="230" y2="262" stroke="#57534e" stroke-width="1" stroke-dasharray="3,3" />
               <line x1="395" y1="220" x2="395" y2="262" stroke="#57534e" stroke-width="1" stroke-dasharray="3,3" />
               <line x1="233" y1="252" x2="392" y2="252" stroke="#57534e" stroke-width="1.4" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />
-              <text x="312" y="272" font-size="12" font-weight="800" fill="#1c1917" text-anchor="middle" id="p1-svg-b">b min = 4.56 m</text>
+              <text x="312" y="272" font-size="12" font-weight="800" fill="#1c1917" text-anchor="middle" id="p4-svg-b">b min = 4.56 m</text>
             </svg>
           </div>
         </div>
@@ -390,22 +390,22 @@
       <div class="results-grid">
         <div class="result-box primary-result">
           <div class="result-label">Minimum Base Length (b<sub>min</sub>)</div>
-          <div class="result-value" id="p1-out-b">—</div>
-          <div class="result-sub" id="p1-out-b-mm">—</div>
+          <div class="result-value" id="p4-out-b">—</div>
+          <div class="result-sub" id="p4-out-b-mm">—</div>
         </div>
         <div class="result-box">
           <div class="result-label">Hydrostatic Force (F<sub>H</sub>)</div>
-          <div class="result-value" id="p1-out-FH">—</div>
-          <div class="result-sub" id="p1-out-armH">—</div>
+          <div class="result-value" id="p4-out-FH">—</div>
+          <div class="result-sub" id="p4-out-armH">—</div>
         </div>
         <div class="result-box">
           <div class="result-label">Dam Weight (W)</div>
-          <div class="result-value" id="p1-out-W">—</div>
-          <div class="result-sub" id="p1-out-armW">—</div>
+          <div class="result-value" id="p4-out-W">—</div>
+          <div class="result-sub" id="p4-out-armW">—</div>
         </div>
         <div class="result-box">
           <div class="result-label">Overturning / Resisting Moment</div>
-          <div class="result-value" id="p1-out-M">—</div>
+          <div class="result-value" id="p4-out-M">—</div>
           <div class="result-sub">At impending overturning (FS = 1.0)</div>
         </div>
       </div>
@@ -415,30 +415,30 @@
         <h3>Step-by-Step Solution</h3>
         <div class="step-item">
           <div class="step-title">Step 1: Specific Weights of Water (&gamma;<sub>w</sub>) and Concrete (&gamma;<sub>c</sub>)</div>
-          <div class="step-math" id="p1-step-1">—</div>
+          <div class="step-math" id="p4-step-1">—</div>
         </div>
         <div class="step-item">
           <div class="step-title">Step 2: Hydrostatic Force (F<sub>H</sub>) &amp; Overturning Moment (M<sub>O</sub>)</div>
-          <div class="step-math" id="p1-step-2">—</div>
+          <div class="step-math" id="p4-step-2">—</div>
         </div>
         <div class="step-item">
           <div class="step-title">Step 3: Dam Weight (W) &amp; Resisting Moment (M<sub>R</sub>) about Downstream Toe</div>
-          <div class="step-math" id="p1-step-3">—</div>
+          <div class="step-math" id="p4-step-3">—</div>
         </div>
         <div class="step-item">
           <div class="step-title">Step 4: Equilibrium Condition (M<sub>R</sub> = M<sub>O</sub>) for Minimum Base Length (b)</div>
-          <div class="step-math" id="p1-step-4">—</div>
+          <div class="step-math" id="p4-step-4">—</div>
         </div>
         <div class="step-item">
           <div class="step-title">Step 5: Verification Check</div>
-          <div class="step-math" id="p1-step-5">—</div>
+          <div class="step-math" id="p4-step-5">—</div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    &copy; 2026 Mika Dalisay (BSCE-3105 &bull; SR Code: 24-0400211) &bull; Problem P1 Standalone Interactive Solver
+    &copy; 2026 Mika Dalisay (BSCE-3105 &bull; SR Code: 24-0400211) &bull; Problem P4 Standalone Interactive Solver
   </footer>
 
   <script>
@@ -449,24 +449,24 @@
       });
     }
 
-    function resetP1() {
-      document.getElementById('p1-a').value = 10;
-      document.getElementById('p1-c').value = 2400;
-      document.getElementById('p1-rho').value = 1000;
-      solveP1();
+    function resetP4() {
+      document.getElementById('p4-a').value = 10;
+      document.getElementById('p4-c').value = 2400;
+      document.getElementById('p4-rho').value = 1000;
+      solveP4();
     }
 
-    function solveP1() {
-      const a = parseFloat(document.getElementById('p1-a').value);
-      const c = parseFloat(document.getElementById('p1-c').value);
-      const rhoW = parseFloat(document.getElementById('p1-rho').value);
+    function solveP4() {
+      const a = parseFloat(document.getElementById('p4-a').value);
+      const c = parseFloat(document.getElementById('p4-c').value);
+      const rhoW = parseFloat(document.getElementById('p4-rho').value);
       const g = 9.81;
 
-      const errBox = document.getElementById('p1-error');
+      const errBox = document.getElementById('p4-error');
       const outIds = [
-        'p1-out-b', 'p1-out-b-mm', 'p1-out-FH', 'p1-out-armH',
-        'p1-out-W', 'p1-out-armW', 'p1-out-M',
-        'p1-step-1', 'p1-step-2', 'p1-step-3', 'p1-step-4', 'p1-step-5'
+        'p4-out-b', 'p4-out-b-mm', 'p4-out-FH', 'p4-out-armH',
+        'p4-out-W', 'p4-out-armW', 'p4-out-M',
+        'p4-step-1', 'p4-step-2', 'p4-step-3', 'p4-step-4', 'p4-step-5'
       ];
 
       if (isNaN(a) || isNaN(c) || isNaN(rhoW)) {
@@ -485,51 +485,51 @@
       errBox.style.display = 'none';
 
       // Calculations (SI Units, Unit Width = 1 m)
-      const gammaW = (rhoW * g) / 1000;        // kN/m^3
-      const gammaC = (c * g) / 1000;           // kN/m^3
-      const FH = 0.5 * gammaW * a * a;         // kN
-      const armH = a / 3;                      // m
-      const MO = FH * armH;                    // kN·m
+      const gammaW = (rhoW * g) / 1000; // kN/m^3
+      const gammaC = (c * g) / 1000; // kN/m^3
+      const FH = 0.5 * gammaW * a * a; // kN
+      const armH = a / 3; // m
+      const MO = FH * armH; // kN·m
 
       // Minimum base length: (1/3)*gammaC*a*b^2 = (1/6)*gammaW*a^3  =>  b = a * sqrt(rhoW / (2*c))
       const bMin = a * Math.sqrt(rhoW / (2 * c)); // m
-      const W = 0.5 * gammaC * a * bMin;       // kN
-      const armW = (2 / 3) * bMin;             // m
-      const MR = W * armW;                     // kN·m
+      const W = 0.5 * gammaC * a * bMin; // kN
+      const armW = (2 / 3) * bMin; // m
+      const MR = W * armW; // kN·m
 
       // Update Final Outputs
-      document.getElementById('p1-out-b').textContent = `${fmt(bMin, 3)} m`;
-      document.getElementById('p1-out-b-mm').textContent = `${fmt(bMin * 1000, 1)} mm`;
-      document.getElementById('p1-out-FH').textContent = `${fmt(FH, 2)} kN`;
-      document.getElementById('p1-out-armH').textContent = `Acts at a/3 = ${fmt(armH, 3)} m above base`;
-      document.getElementById('p1-out-W').textContent = `${fmt(W, 2)} kN`;
-      document.getElementById('p1-out-armW').textContent = `Moment arm 2b/3 = ${fmt(armW, 3)} m from toe`;
-      document.getElementById('p1-out-M').textContent = `${fmt(MO, 2)} kN·m`;
+      document.getElementById('p4-out-b').textContent = `${fmt(bMin, 3)} m`;
+      document.getElementById('p4-out-b-mm').textContent = `${fmt(bMin * 1000, 1)} mm`;
+      document.getElementById('p4-out-FH').textContent = `${fmt(FH, 2)} kN`;
+      document.getElementById('p4-out-armH').textContent = `Acts at a/3 = ${fmt(armH, 3)} m above base`;
+      document.getElementById('p4-out-W').textContent = `${fmt(W, 2)} kN`;
+      document.getElementById('p4-out-armW').textContent = `Moment arm 2b/3 = ${fmt(armW, 3)} m from toe`;
+      document.getElementById('p4-out-M').textContent = `${fmt(MO, 2)} kN·m`;
 
       // Update SVG Labels
-      document.getElementById('p1-svg-a').textContent = `a = ${a} m`;
-      document.getElementById('p1-svg-b').textContent = `b min = ${fmt(bMin, 3)} m`;
-      document.getElementById('p1-svg-fh').textContent = `FH = ${fmt(FH, 1)} kN`;
-      document.getElementById('p1-svg-w').textContent = `W = ${fmt(W, 1)} kN`;
+      document.getElementById('p4-svg-a').textContent = `a = ${a} m`;
+      document.getElementById('p4-svg-b').textContent = `b min = ${fmt(bMin, 3)} m`;
+      document.getElementById('p4-svg-fh').textContent = `FH = ${fmt(FH, 1)} kN`;
+      document.getElementById('p4-svg-w').textContent = `W = ${fmt(W, 1)} kN`;
 
       // Update Step-by-Step Explanations
-      document.getElementById('p1-step-1').textContent =
+      document.getElementById('p4-step-1').textContent =
         `γ_w = ρ_w × g = (${rhoW} × 9.81)/1000 = ${fmt(gammaW, 4)} kN/m³  |  γ_c = c × g = (${c} × 9.81)/1000 = ${fmt(gammaC, 4)} kN/m³`;
 
-      document.getElementById('p1-step-2').textContent =
+      document.getElementById('p4-step-2').textContent =
         `F_H = ½ γ_w a² (1 m) = 0.5 × ${fmt(gammaW, 4)} × ${a}² = ${fmt(FH, 2)} kN  |  M_O = F_H × (a/3) = ${fmt(FH, 2)} × ${fmt(armH, 3)} = ${fmt(MO, 2)} kN·m`;
 
-      document.getElementById('p1-step-3').textContent =
+      document.getElementById('p4-step-3').textContent =
         `W = ½ γ_c a b (1 m)  |  Arm from downstream toe = (2/3)b  |  M_R = W × (2/3)b = (1/3) γ_c a b²`;
 
-      document.getElementById('p1-step-4').textContent =
+      document.getElementById('p4-step-4').textContent =
         `Set M_R = M_O: (1/3) γ_c a b² = (1/6) γ_w a³  ⇒  b = a √(ρ_w / 2c) = ${a} × √(${rhoW} / ${2 * c}) = ${fmt(bMin, 4)} m`;
 
-      document.getElementById('p1-step-5').textContent =
+      document.getElementById('p4-step-5').textContent =
         `Check at b = ${fmt(bMin, 3)} m: W = ${fmt(W, 2)} kN, M_R = ${fmt(W, 2)} × ${fmt(armW, 3)} = ${fmt(MR, 2)} kN·m = M_O (Safe against overturning for b ≥ ${fmt(bMin, 3)} m)`;
     }
 
-    solveP1();
+    solveP4();
   </script>
 </body>
 </html>
